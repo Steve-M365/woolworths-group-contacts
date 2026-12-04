@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this dataset, please cite it.
+title: Woolworths Group Public Contacts & Accountability Kit
+type: dataset
+authors:
+  - family-names: Meller
+    given-names: Steve
+date-released: 2026-12-05
+repository-code: https://github.com/Steve-M365/woolworths-group-contacts
+license: MIT

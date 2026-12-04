@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Woolworths Group contacts",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["name", "title", "division", "email", "email_status", "linkedin", "public_contact_route", "sources"],
+    "properties": {
+      "name": {"type": "string"},
+      "title": {"type": "string"},
+      "division": {"type": "string"},
+      "email": {"const": "Not published"},
+      "email_status": {"const": "Not published"},
+      "linkedin": {"type": "string", "format": "uri"},
+      "public_contact_route": {"type": "string"},
+      "sources": {"type": "array", "minItems": 1, "items": {"type": "string", "format": "uri"}}
+    },
+    "additionalProperties": false
+  }
+}

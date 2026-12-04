@@ -2,119 +2,15 @@
   "last_updated": "2026-12-05",
   "organisation": "Woolworths Group Limited (ASX: WOW)",
   "official_channels": [
-    {
-      "id": "privacy",
-      "function": "Privacy Officer",
-      "email": "privacy@woolworths.com.au",
-      "phone": "1300 908 631",
-      "portal": "https://www.woolworthsgroup.com.au/au/en/privacy.html",
-      "postal": "PO Box 8000, Baulkham Hills NSW 2153",
-      "recommended_template": "breach-notification-email-template.md",
-      "use_for": ["individual breach notification", "APP 11 enquiries", "privacy complaints", "data access requests"]
-    },
-    {
-      "id": "company_secretariat",
-      "function": "Company Secretariat",
-      "email": "companysecretariat@woolworths.com.au",
-      "phone": null,
-      "portal": "https://www.woolworthsgroup.com.au/au/en/investors/shareholding-information/investor-contact.html",
-      "postal": "1 Woolworths Way, Bella Vista NSW 2153",
-      "recommended_template": "shareholder-governance-email-template.md",
-      "use_for": ["shareholder governance enquiries", "Board Risk Committee correspondence", "AGM and ASX governance matters"]
-    },
-    {
-      "id": "investor_relations",
-      "function": "Investor Relations",
-      "email": "analysts@woolworths.com.au",
-      "phone": "1300 368 664 (MUFG Corporate Markets share registry)",
-      "portal": "https://www.woolworthsgroup.com.au/au/en/investors/shareholding-information/investor-contact.html",
-      "postal": null,
-      "recommended_template": "shareholder-governance-email-template.md",
-      "use_for": ["investor enquiries", "shareholder CC on governance correspondence"]
-    },
-    {
-      "id": "everyday_rewards_support",
-      "function": "Everyday Rewards Customer Support",
-      "email": null,
-      "phone": "1300 10 1234",
-      "portal": "https://www.everyday.com.au/support",
-      "postal": null,
-      "recommended_template": null,
-      "use_for": ["loyalty account support", "card queries", "app access issues"]
-    },
-    {
-      "id": "vulnerability_disclosure",
-      "function": "Cyber Vulnerability Disclosure",
-      "email": "vulnerabilitydisclosure@woolworths.com.au",
-      "phone": null,
-      "portal": null,
-      "postal": null,
-      "recommended_template": null,
-      "use_for": ["reporting security vulnerabilities across Woolworths, Big W, and Everyday Rewards"]
-    },
-    {
-      "id": "scam_phishing",
-      "function": "Scam & Phishing Reports",
-      "email": "hoax@woolworths.com.au",
-      "phone": null,
-      "portal": "https://www.woolworths.com.au/shop/help/scam-alert",
-      "postal": null,
-      "recommended_template": null,
-      "use_for": ["reporting suspicious emails or SMS impersonating Woolworths or Everyday Rewards"]
-    },
-    {
-      "id": "group_compliance",
-      "function": "Group Compliance",
-      "email": "GroupCompliance@woolworths.com.au",
-      "phone": null,
-      "portal": null,
-      "postal": null,
-      "recommended_template": null,
-      "use_for": ["compliance policy enquiries"]
-    },
-    {
-      "id": "whistleblower",
-      "function": "Whistleblower Protection Officer (Speak Up)",
-      "email": "WPOfficer@Woolworths.com.au",
-      "phone": "1800 334 319 (Team Member) / 1800 772 173 (Supplier)",
-      "portal": "https://www.woolworthsgroup.com.au/au/en/about-us/speak-up.html",
-      "postal": null,
-      "recommended_template": null,
-      "use_for": ["formal protected disclosures only"]
-    },
-    {
-      "id": "media",
-      "function": "Media & PR",
-      "email": "media@woolworths.com.au",
-      "phone": "(02) 8885 1033",
-      "portal": "https://www.woolworthsgroup.com.au/au/en/contact-us.html",
-      "postal": null,
-      "recommended_template": null,
-      "use_for": ["media enquiries", "corporate affairs"]
-    },
-    {
-      "id": "head_office",
-      "function": "General Head Office Switchboard",
-      "email": null,
-      "phone": "(02) 8885 0000",
-      "portal": "https://www.woolworthsgroup.com.au/au/en/contact-us.html",
-      "postal": "1 Woolworths Way, Bella Vista NSW 2153 (PO Box 8000, Baulkham Hills NSW 2153)",
-      "recommended_template": null,
-      "use_for": ["general corporate enquiries"]
-    }
-  ],
-  "email_format_analysis": {
-    "primary_domain": "woolworths.com.au",
-    "secondary_domains": ["woolworthsgroup.com.au", "wooliesx.com.au"],
-    "dominant_pattern": "[first_initial][last]@woolworths.com.au",
-    "reported_percentages": [
-      {"source": "RocketReach (Woolworths Group)", "pattern": "[first_initial][last]@woolworths.com.au", "percentage": 81.8},
-      {"source": "RocketReach (Woolworths Supermarkets)", "pattern": "[first_initial][last]@woolworths.com.au", "percentage": 87.8},
-      {"source": "ContactOut (Woolworths Group)", "pattern": "{first_initial}{last}@woolworths.com.au", "percentage": 78.01},
-      {"source": "Xpoudy (Woolworths Group)", "pattern": "{f}{last}@woolworths.com.au", "percentage": 100.0},
-      {"source": "LeadIQ (Woolworths Group)", "pattern": "F.Last@woolworths.com.au", "percentage": 54.0, "conflict": true},
-      {"source": "LeadIQ (Woolworths Supermarkets)", "pattern": "F.Last@woolworths.com.au", "percentage": 55.0, "conflict": true},
-      {"source": "Skrapp (woolworthsgroup.com.au)", "pattern": "first.last@woolworthsgroup.com.au", "percentage": 92.25, "conflict": true}
-    ]
-  }
+    {"id": "privacy", "function": "Privacy Officer", "email": "privacy@woolworths.com.au", "phone": "1300 908 631", "portal": "https://www.woolworthsgroup.com.au/au/en/privacy.html", "postal": "PO Box 8000, Baulkham Hills NSW 2153", "recommended_template": "breach-notification-email-template.md", "use_for": ["individual breach notification", "APP 11 enquiries", "privacy complaints", "data access requests"]},
+    {"id": "company_secretariat", "function": "Company Secretariat", "email": "companysecretariat@woolworths.com.au", "phone": null, "portal": "https://www.woolworthsgroup.com.au/au/en/investors/shareholding-information/investor-contact.html", "postal": "1 Woolworths Way, Bella Vista NSW 2153", "recommended_template": "shareholder-governance-email-template.md", "use_for": ["shareholder governance enquiries", "Board Risk Committee correspondence", "ASX governance matters"]},
+    {"id": "investor_relations", "function": "Investor Relations", "email": "analysts@woolworths.com.au", "phone": "1300 368 664 (MUFG Corporate Markets share registry)", "portal": "https://www.woolworthsgroup.com.au/au/en/investors/shareholding-information/investor-contact.html", "postal": null, "recommended_template": "shareholder-governance-email-template.md", "use_for": ["investor enquiries", "cc on governance correspondence"]},
+    {"id": "everyday_rewards_support", "function": "Everyday Rewards Customer Support", "email": null, "phone": "1300 10 1234", "portal": "https://www.everyday.com.au/support", "postal": null, "recommended_template": null, "use_for": ["loyalty account support", "card queries", "app access issues"]},
+    {"id": "vulnerability_disclosure", "function": "Cyber Vulnerability Disclosure", "email": "vulnerabilitydisclosure@woolworths.com.au", "phone": null, "portal": null, "postal": null, "recommended_template": null, "use_for": ["reporting security vulnerabilities"]},
+    {"id": "scam_phishing", "function": "Scam & Phishing Reports", "email": "hoax@woolworths.com.au", "phone": null, "portal": "https://www.woolworths.com.au/shop/help/scam-alert", "postal": null, "recommended_template": null, "use_for": ["reporting suspicious emails or SMS impersonating Woolworths"]},
+    {"id": "group_compliance", "function": "Group Compliance", "email": "GroupCompliance@woolworths.com.au", "phone": null, "portal": null, "postal": null, "recommended_template": null, "use_for": ["compliance policy enquiries"]},
+    {"id": "whistleblower", "function": "Whistleblower Protection Officer (Speak Up)", "email": "WPOfficer@Woolworths.com.au", "phone": "1800 334 319 (Team Member) / 1800 772 173 (Supplier)", "portal": "https://www.woolworthsgroup.com.au/au/en/about-us/speak-up.html", "postal": null, "recommended_template": null, "use_for": ["formal protected disclosures only"]},
+    {"id": "media", "function": "Media & PR", "email": "media@woolworths.com.au", "phone": "(02) 8885 1033", "portal": "https://www.woolworthsgroup.com.au/au/en/contact-us.html", "postal": null, "recommended_template": null, "use_for": ["media enquiries", "corporate affairs"]},
+    {"id": "head_office", "function": "General Head Office", "email": null, "phone": "(02) 8885 0000", "portal": "https://www.woolworthsgroup.com.au/au/en/contact-us.html", "postal": "1 Woolworths Way, Bella Vista NSW 2153", "recommended_template": null, "use_for": ["general corporate enquiries"]}
+  ]
 }

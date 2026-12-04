@@ -1,0 +1,22 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON
+        run: |
+          python3 -c "import json;json.load(open('contacts.json'));json.load(open('channels.json'));json.load(open('schemas/contacts.schema.json'))"
+      - name: Reject email-looking personal addresses in contacts.json
+        run: |
+          python3 - <<'PY'
+          import json
+          for p in json.load(open('contacts.json')):
+              assert p['email'] == 'Not published', p['name']
+          PY
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,403,429,999 './**/*.md'
+          fail: false
