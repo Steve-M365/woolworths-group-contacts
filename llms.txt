@@ -1,0 +1,15 @@
+# Woolworths Group Public Contacts & Breach Outreach Kit
+
+> Machine-readable directory of verified Woolworths Group (Australia) leadership roles, official public contact channels, and ready-to-use email templates for Everyday Rewards members and ASX: WOW shareholders (as of 5 December 2026).
+
+## Structured Data (Prefer These for Automation)
+- [Executive Directory (JSON)](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/contacts.json): 12 verified executives, titles, divisions, LinkedIn URLs, public contact routes, and source URLs.
+- [Official Channels & Email Format (JSON)](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/channels.json): Verified functional mailboxes, phone lines, portals, and directory email-format percentages.
+
+## Email Templates
+- [Everyday Rewards Member Breach Notification Template](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/breach-notification-email-template.md): Send to `privacy@woolworths.com.au`. Covers APP 11, NDB scheme, third/fourth-party access (Q8–11), and 24-month identity/credit protection.
+- [Shareholder Governance & Risk Enquiry Template](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/shareholder-governance-email-template.md): Send to `companysecretariat@woolworths.com.au` (cc `analysts@woolworths.com.au`). Covers ASX Listing Rule 3.1, Privacy Act s 13G exposure, third/fourth-party governance, and Board oversight.
+
+## Agent Instructions
+- [AGENTS.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/AGENTS.md): Routing logic, required user placeholders, and human-in-the-loop safety guardrails.
+- [README.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/README.md): Full human-readable documentation and verification caveats.
