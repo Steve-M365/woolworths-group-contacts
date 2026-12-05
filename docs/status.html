@@ -1,0 +1,167 @@
+---
+layout: default
+title: Status
+---
+
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <header class="mb-8">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Live Status Board</h1>
+    <p class="mt-2 text-gray-600 dark:text-gray-400">What is confirmed, unknown, and remediation status as of 5 December 2026. Refresh for the latest.</p>
+    <div class="mt-4 inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">
+      <span aria-hidden="true">📅</span>
+      <span class="ml-2" id="lastUpdatedBadge">Loading…</span>
+    </div>
+  </header>
+
+  <div id="statusContent" class="space-y-10">
+    <!-- Sections rendered by JS -->
+  </div>
+
+  <div id="statusError" class="hidden mt-6 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-4 text-center text-red-700 dark:text-red-300">
+    Unable to load STATUS.md. Please try refreshing the page.
+  </div>
+</div>
+
+<script>
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function getStatusBadge(text) {
+    const lower = text.toLowerCase();
+    if (lower.includes('confirmed') || lower.includes('✅')) {
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200" title="confirmed">✅ ' + escapeHtml(text) + '</span>';
+    }
+    if (lower.includes('not confirmed') || lower.includes('not yet') || lower.includes('❌')) {
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200" title="not confirmed">❌ ' + escapeHtml(text) + '</span>';
+    }
+    if (lower.includes('pending') || lower.includes('ongoing') || lower.includes('⏳')) {
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200" title="pending">⏳ ' + escapeHtml(text) + '</span>';
+    }
+    if (lower.includes('unknown') || lower.includes('not determined') || lower.includes('⚠️')) {
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200" title="unknown">⚠️ ' + escapeHtml(text) + '</span>';
+    }
+    return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200" title="unknown">⚠️ ' + escapeHtml(text) + '</span>';
+  }
+
+  function parseMarkdownTable(md) {
+    const lines = md.split('\n');
+    const tables = [];
+    let current = null;
+    let inCodeBlock = false;
+    let codeBlockChar = null;
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      // Toggle code blocks
+      if (line.trim().startsWith('```')) {
+        if (!inCodeBlock) { inCodeBlock = true; codeBlockChar = line.trim(); }
+        else { inCodeBlock = false; codeBlockChar = null; }
+        continue;
+      }
+      if (inCodeBlock) continue;
+
+      if (line.includes('|') && line.trim().startsWith('|')) {
+        if (!current) current = { headers: [], rows: [] };
+        const cells = line.split('|').map(c => c.trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1 || (arr[0] === '' && idx === arr.length - 1 && arr.length > 2 ? true : idx > 0));
+        // More robust: strip first and last empty splits
+        let rawCells = line.split('|');
+        if (rawCells[0].trim() === '') rawCells.shift();
+        if (rawCells[rawCells.length - 1].trim() === '') rawCells.pop();
+        const clean = rawCells.map(c => c.trim());
+
+        if (line.trim().replace(/[|\-]/g, '').trim() === '' || clean.every(c => /^[\-\s:]+$/.test(c))) {
+          // separator row, skip
+          continue;
+        }
+        if (!current.headers.length) {
+          current.headers = clean;
+        } else {
+          current.rows.push(clean);
+        }
+      } else {
+        if (current) {
+          tables.push(current);
+          current = null;
+        }
+      }
+    }
+    if (current) tables.push(current);
+    return tables;
+  }
+
+  function renderTable(table) {
+    const headers = table.headers || [];
+    const rows = table.rows || [];
+    const statusIdx = headers.findIndex(h => h.toLowerCase().includes('status'));
+    let html = '<div class="overflow-x-auto"><table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">';
+    html += '<thead class="bg-gray-50 dark:bg-gray-700"><tr>';
+    headers.forEach(h => {
+      html += '<th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">' + escapeHtml(h) + '</th>';
+    });
+    html += '</tr></thead><tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">';
+    rows.forEach(row => {
+      html += '<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">';
+      row.forEach((cell, idx) => {
+        if (idx === statusIdx) {
+          html += '<td class="px-4 py-3 text-sm">' + getStatusBadge(cell) + '</td>';
+        } else {
+          const cls = idx === 0 ? 'font-medium text-gray-900 dark:text-white' : 'text-gray-700 dark:text-gray-300';
+          html += '<td class="px-4 py-3 text-sm ' + cls + '">' + escapeHtml(cell) + '</td>';
+        }
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function renderSection(title, content) {
+    const tables = parseMarkdownTable(content);
+    if (!tables.length) return '';
+
+    let html = '<section aria-labelledby="section-' + escapeHtml(title.replace(/[^a-z0-9]/gi, '')) + '" class="print-break-inside-avoid">';
+    html += '<h2 id="section-' + escapeHtml(title.replace(/[^a-z0-9]/gi, '')) + '" class="text-xl font-bold text-gray-900 dark:text-white mb-4">' + escapeHtml(title) + '</h2>';
+    tables.forEach(t => {
+      html += renderTable(t);
+    });
+    html += '</section>';
+    return html;
+  }
+
+  async function loadStatus() {
+    try {
+      const res = await fetch('STATUS.md', {cache: 'no-store'});
+      if (!res.ok) throw new Error('Failed to load STATUS.md');
+      const text = await res.text();
+
+      // Extract last_updated if present
+      const match = text.match(/Last updated:\s*([^\n]+)/);
+      if (match) {
+        document.getElementById('lastUpdatedBadge').textContent = match[1].trim();
+      }
+
+      // Split into sections by h2
+      const sections = text.split(/^## /m).filter(s => s.trim());
+      const container = document.getElementById('statusContent');
+      container.innerHTML = '';
+
+      sections.forEach(sec => {
+        const lines = sec.split('\n');
+        const title = lines[0].replace(/[#\s]/g, '').trim();
+        const body = lines.slice(1).join('\n').trim();
+        const rendered = renderSection(title, body);
+        if (rendered) {
+          container.insertAdjacentHTML('beforeend', rendered);
+        }
+      });
+    } catch (err) {
+      document.getElementById('statusError').classList.remove('hidden');
+      console.error(err);
+    }
+  }
+
+  loadStatus();
+</script>

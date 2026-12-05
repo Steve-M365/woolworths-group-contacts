@@ -1,0 +1,189 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Woolworths Group Cyber Incident \u2014 Repo Updates",
+  "home_page_url": "https://steve-m365.github.io/woolworths-group-contacts/",
+  "feed_url": "https://steve-m365.github.io/woolworths-group-contacts/updates.json",
+  "description": "Updates to the Woolworths Group public contacts and accountability kit",
+  "items": [
+    {
+      "id": "005e790-2026-12-05-5a4e49b0",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Added FAQ.md, QUICKSTART.md, SCAM-ALERTS.md, STATUS.md, SHAREHOLDER-GUIDE.md, COMPANY-STATEMENTS.md, OFFICIAL-SOURCES.md.",
+      "summary": "Added FAQ.md, QUICKSTART.md, SCAM-ALERTS.md, STATUS.md, SHAREHOLDER-GUIDE.md, COMPANY-STATEMENTS.md, OFFICIAL-SOURCES.md.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-0476ea3d",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Enhanced CONTRIBUTING.md with validation commands, developer notes, and stale-data workflow.",
+      "summary": "Enhanced CONTRIBUTING.md with validation commands, developer notes, and stale-data workflow.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-e60afbea",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Added Caroline Israel (Chief Transformation & Strategy Officer, appointed Jul 2026) and Alan Beacham (Chief Supply Chain Officer & MD Primary Connect, appointed Feb 2026).",
+      "summary": "Added Caroline Israel (Chief Transformation & Strategy Officer, appointed Jul 2026) and Alan Beacham (Chief Supply Chain Officer & MD Primary Connect, appointed Feb 2026).",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-90bf7c7b",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Added LinkedIn profile URLs for all 14 current GEC members and non-ExCo tracked executives; added Investor Day 2026 PDF, ASX appointment announcements, FY26 earnings call transcripts and Annual Report as sources.",
+      "summary": "Added LinkedIn profile URLs for all 14 current GEC members and non-ExCo tracked executives; added Investor Day 2026 PDF, ASX appointment announcements, FY26 earnings call transcripts and Annual Report as sources.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-2df143fa",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Updated titles:",
+      "summary": "Updated titles:",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-9605d3a4",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Hannah Ross \u2192 Managing Director, Everyday Rewards & Services (Investor Day 2026; previously MD Group Customer, Loyalty, WPay and Services Jul 2025).",
+      "summary": "Hannah Ross \u2192 Managing Director, Everyday Rewards & Services (Investor Day 2026; previously MD Group Customer, Loyalty, WPay and Services Jul 2025).",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-abd401aa",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Stephen Harrison \u2192 Chief Financial Officer & Chief Value Officer (portfolio expanded Sep 2025).",
+      "summary": "Stephen Harrison \u2192 Chief Financial Officer & Chief Value Officer (portfolio expanded Sep 2025).",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-ea2bb77b",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Amitabh Mall \u2192 Managing Director, Group eComX & Chief Digital Officer (also cited as Chief Digital & Analytics Officer in earnings transcripts).",
+      "summary": "Amitabh Mall \u2192 Managing Director, Group eComX & Chief Digital Officer (also cited as Chief Digital & Analytics Officer in earnings transcripts).",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-fc90275b",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Jane Danziger \u2192 ceased as MD CustomerX Aug 2026; retains Chief Transformation Officer role (departure from CustomerX confirmed in F26 Annual Report; LinkedIn now lists Foundation for National Parks & Wildlife).",
+      "summary": "Jane Danziger \u2192 ceased as MD CustomerX Aug 2026; retains Chief Transformation Officer role (departure from CustomerX confirmed in F26 Annual Report; LinkedIn now lists Foundation for National Parks & Wildlife).",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-86733f91",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Sally Copland \u2192 Managing Director, Woolworths New Zealand (formerly MD Group eComX; Jul 2025).",
+      "summary": "Sally Copland \u2192 Managing Director, Woolworths New Zealand (formerly MD Group eComX; Jul 2025).",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-10288ae0",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Alan Beacham \u2192 Chief Supply Chain Officer & MD Primary Connect (succeeded Annette Karantoni Feb 2026).",
+      "summary": "Alan Beacham \u2192 Chief Supply Chain Officer & MD Primary Connect (succeeded Annette Karantoni Feb 2026).",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-940493fe",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Added Stephen Harrison, Sally Copland, Rob McCartney, Dan Hake, Alan Beacham, Jaimie Lovell, Peter Atkin, Tim Kelly, Angelo Clayton, Elrich Engel and Barry Bohler to contacts.json with sourced titles and URLs.",
+      "summary": "Added Stephen Harrison, Sally Copland, Rob McCartney, Dan Hake, Alan Beacham, Jaimie Lovell, Peter Atkin, Tim Kelly, Angelo Clayton, Elrich Engel and Barry Bohler to contacts.json with sourced titles and URLs.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-81c85038",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Updated METHODOLOGY.md confidence grades: Hannah Ross upgraded to A (Investor Day PDF and official media release); all current GEC members now A; Jane Danziger marked departed; added note on Rob McCartney bio page 404 and LinkedIn caveat for non-GEC executives.",
+      "summary": "Updated METHODOLOGY.md confidence grades: Hannah Ross upgraded to A (Investor Day PDF and official media release); all current GEC members now A; Jane Danziger marked departed; added note on Rob McCartney bio page 404 and LinkedIn caveat for non-GEC executives.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-cac8187d",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Updated llms.txt counts and source list.",
+      "summary": "Updated llms.txt counts and source list.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-31a790a6",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Initial public release: leadership directory, channels, breach and shareholder templates.",
+      "summary": "Initial public release: leadership directory, channels, breach and shareholder templates.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-92dddcf9",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Added incident timeline, claims register, obligations map, escalation paths, third-party questionnaire, partner brief, methodology, schema and CI.",
+      "summary": "Added incident timeline, claims register, obligations map, escalation paths, third-party questionnaire, partner brief, methodology, schema and CI.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-fb9579b8",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Removed email-format pattern analysis from README and channels.json to reduce impersonation and phishing risk.",
+      "summary": "Removed email-format pattern analysis from README and channels.json to reduce impersonation and phishing risk.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-95da5e8a",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Replaced 'verified' wording with 'publicly sourced' and added confidence grades.",
+      "summary": "Replaced 'verified' wording with 'publicly sourced' and added confidence grades.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-1ab042e8",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/#2026-12-05",
+      "title": "Corrected: the Federal Court 'Prices Dropped' ruling was reported on 4 December 2026, the same day as the incident disclosure.",
+      "summary": "Corrected: the Federal Court 'Prices Dropped' ruling was reported on 4 December 2026, the same day as the incident disclosure.",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "changelog"
+    },
+    {
+      "id": "005e790-2026-12-05-65cad2ae",
+      "url": "https://steve-m365.github.io/woolworths-group-contacts/blob/main/STATUS.md",
+      "title": "STATUS.md updated",
+      "summary": "*Last updated: 5 December 2026 (AEDT). This is a living document. Refresh for the latest.* --- ---",
+      "date_published": "2026-12-05T00:00:00Z",
+      "_commit": "005e790",
+      "_type": "status"
+    }
+  ]
+}

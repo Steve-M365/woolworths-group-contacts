@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}Public contacts, accountability kit, and templates for Woolworths Group cyber incident{% endif %}">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Print styles */
+    @media print {
+      nav, .no-print, footer, .dark-mode-toggle, button, .copy-btn { display: none !important; }
+      body { padding: 0; margin: 0; }
+      .print-break-inside-avoid { break-inside: avoid; }
+      .print-break-before { break-before: page; }
+      a { text-decoration: none; color: #000; }
+      .container { max-width: 100%; }
+    }
+  </style>
+  <script>
+    // Dark mode toggle with localStorage persistence
+    (function() {
+      const html = document.documentElement;
+      const toggle = document.getElementById('darkModeToggle');
+      const stored = localStorage.getItem('color-theme');
+      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+      if (toggle) {
+        toggle.addEventListener('click', function() {
+          html.classList.toggle('dark');
+          localStorage.setItem('color-theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+      }
+    })();
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-200">
+  <!-- Navigation -->
+  <nav class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm no-print" aria-label="Main navigation">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <a href="/" class="text-lg font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors" aria-label="Home">
+            Woolworths Group Contacts
+          </a>
+        </div>
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Home</a>
+          <a href="/contacts.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Contacts</a>
+          <a href="/channels.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Channels</a>
+          <a href="/templates.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Templates</a>
+          <a href="/status.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Status</a>
+          <button id="darkModeToggle" aria-label="Toggle dark mode" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" title="Toggle dark mode">
+            <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          </button>
+        </div>
+        <div class="md:hidden flex items-center">
+          <button id="mobileMenuToggle" aria-label="Open menu" aria-expanded="false" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4" aria-label="Mobile navigation">
+        <a href="/" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Home</a>
+        <a href="/contacts.html" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Contacts</a>
+        <a href="/channels.html" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Channels</a>
+        <a href="/templates.html" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Templates</a>
+        <a href="/status.html" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Status</a>
+        <button id="darkModeToggleMobile" aria-label="Toggle dark mode" class="mt-2 py-2 text-gray-600 dark:text-gray-300 font-medium">Toggle dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="main-content" class="flex-grow" tabindex="-1">
+    {{ content }}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-auto no-print" aria-label="Footer">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
+          Independent personal project. Not affiliated with Woolworths Group Limited. Not legal advice.
+        </p>
+        <p class="text-sm text-gray-500 dark:text-gray-500">
+          <a href="https://github.com/Steve-M365/woolworths-group-contacts" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 underline">View source on GitHub</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function() {
+      const btn = document.getElementById('mobileMenuToggle');
+      const menu = document.getElementById('mobileMenu');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          const isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden);
+        });
+      }
+      // Sync dark mode icons
+      const html = document.documentElement;
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      function updateIcons() {
+        if (html.classList.contains('dark')) {
+          if (sun) sun.classList.remove('hidden');
+          if (moon) moon.classList.add('hidden');
+        } else {
+          if (sun) sun.classList.add('hidden');
+          if (moon) moon.classList.remove('hidden');
+        }
+      }
+      updateIcons();
+      if (document.getElementById('darkModeToggle')) {
+        document.getElementById('darkModeToggle').addEventListener('click', updateIcons);
+      }
+      if (document.getElementById('darkModeToggleMobile')) {
+        document.getElementById('darkModeToggleMobile').addEventListener('click', function() {
+          updateIcons();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+---
+layout: default
+title: Templates
+---
+
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <header class="mb-8">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Email Templates</h1>
+    <p class="mt-2 text-gray-600 dark:text-gray-400">Reusable correspondence templates. Fill in all placeholders before sending. A human must approve every email.</p>
+    <div class="mt-4 bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 no-print" role="alert">
+      <p class="text-sm text-yellow-800 dark:text-yellow-200">
+        <strong>⚠️ Placeholder warning:</strong> These templates contain placeholders such as <code class="bg-yellow-100 dark:bg-yellow-800 px-1 rounded text-xs">[Your full name]</code> and <code class="bg-yellow-100 dark:bg-yellow-800 px-1 rounded text-xs">[last 4 digits]</code>. Do not send with unfilled placeholders.
+      </p>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="templatesContainer">
+    <!-- Templates rendered by JS -->
+  </div>
+
+  <div id="templatesError" class="hidden mt-6 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-4 text-center text-red-700 dark:text-red-300">
+    Unable to load one or more templates. Please try refreshing the page.
+  </div>
+</div>
+
+<script>
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Very small markdown-to-HTML converter for templates
+  function simpleMarkdownToHtml(md) {
+    let html = escapeHtml(md);
+    // Headers
+    html = html.replace(/^### (.*$)/gim, '<h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-4 mb-2">$1</h3>');
+    html = html.replace(/^## (.*$)/gim, '<h2 class="text-xl font-bold text-gray-900 dark:text-white mt-6 mb-3">$1</h2>');
+    html = html.replace(/^# (.*$)/gim, '<h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-4 mb-3">$1</h1>');
+    // Bold & Italic
+    html = html.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
+    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+    // Inline code
+    html = html.replace(/`([^`]+)`/g, '<code class="bg-gray-100 dark:bg-gray-700 text-pink-600 dark:text-pink-400 text-xs px-1 py-0.5 rounded font-mono">$1</code>');
+    // Links
+    html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">$1</a>');
+    // Horizontal rules
+    html = html.replace(/^---$/gim, '<hr class="my-6 border-gray-200 dark:border-gray-700">');
+    // Lists (unordered)
+    html = html.replace(/^- (.*$)/gim, '<li class="ml-4 list-disc text-gray-700 dark:text-gray-300">$1</li>');
+    // Numbered lists
+    html = html.replace(/^\d+\. (.*$)/gim, '<li class="ml-4 list-decimal text-gray-700 dark:text-gray-300">$1</li>');
+    // Paragraphs
+    html = html.replace(/^(?!<[a-z]|$)(.+)$/gim, '<p class="text-gray-700 dark:text-gray-300 mb-3">$1</p>');
+    // Blockquotes
+    html = html.replace(/^&gt; (.*$)/gim, '<blockquote class="border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic text-gray-600 dark:text-gray-400 my-3">$1</blockquote>');
+    return html;
+  }
+
+  function createCopyButton(text, label) {
+    const id = 'copy-' + Math.random().toString(36).substr(2, 9);
+    return '<button class="copy-btn inline-flex items-center px-3 py-1.5 border border-gray-300 dark:border-gray-600 shadow-sm text-xs font-medium rounded text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" data-copy="' + escapeHtml(text) + '" aria-label="Copy ' + label + ' to clipboard"><span class="mr-1" aria-hidden="true">📋</span> Copy</button>';
+  }
+
+  function renderTemplateCard(title, filename, raw) {
+    const formatted = simpleMarkdownToHtml(raw);
+    return `
+      <section class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden print-break-inside-avoid" aria-labelledby="template-${filename.replace(/[^a-z0-9]/gi, '')}">
+        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+          <h2 id="template-${filename.replace(/[^a-z0-9]/gi, '')}" class="text-lg font-bold text-gray-900 dark:text-white">${escapeHtml(title)}</h2>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">${escapeHtml(filename)}</span>
+        </div>
+        <div class="p-6">
+          <div class="prose dark:prose-invert max-w-none text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            ${formatted}
+          </div>
+          <div class="mt-6 flex items-center gap-3">
+            ${createCopyButton(raw, 'raw template')}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  async function loadTemplates() {
+    try {
+      const [breachRes, shareholderRes] = await Promise.all([
+        fetch('breach-notification-email-template.md', {cache: 'no-store'}),
+        fetch('shareholder-governance-email-template.md', {cache: 'no-store'})
+      ]);
+
+      if (!breachRes.ok || !shareholderRes.ok) throw new Error('Failed to load one or more templates');
+
+      const breachText = await breachRes.text();
+      const shareholderText = await shareholderRes.text();
+
+      const container = document.getElementById('templatesContainer');
+      container.innerHTML = renderTemplateCard('Breach Notification & Identity Protection (Members)', 'breach-notification-email-template.md', breachText) +
+                           renderTemplateCard('Shareholder Governance & Risk Enquiry', 'shareholder-governance-email-template.md', shareholderText);
+
+      attachCopyListeners();
+    } catch (err) {
+      document.getElementById('templatesError').classList.remove('hidden');
+      console.error(err);
+    }
+  }
+
+  function attachCopyListeners() {
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async function() {
+        const text = this.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = this.innerHTML;
+          this.innerHTML = '<span class="mr-1" aria-hidden="true">✅</span> Copied';
+          setTimeout(() => { this.innerHTML = original; }, 1500);
+        } catch (err) {
+          this.innerHTML = '<span class="mr-1" aria-hidden="true">❌</span> Failed';
+          console.error('Copy failed', err);
+        }
+      });
+    });
+  }
+
+  loadTemplates();
+</script>
