@@ -20,5 +20,8 @@
 - [breach-notification-email-template.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/breach-notification-email-template.md): to privacy@woolworths.com.au
 - [shareholder-governance-email-template.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/shareholder-governance-email-template.md): to companysecretariat@woolworths.com.au (cc analysts@woolworths.com.au)
 
+## Skill
+- [SKILL.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/SKILL.md): OpenCode skill definition — routing, guardrails, cybersec enhancements, data-integrity rules
+
 ## Agent rules
 - [AGENTS.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/AGENTS.md)

@@ -20,6 +20,7 @@ Publicly sourced leadership directory, official contact channels, factual incide
 | [shareholder-governance-email-template.md](./shareholder-governance-email-template.md) | ASX: WOW shareholders | Governance, disclosure and risk enquiry |
 | [contacts.json](./contacts.json), [channels.json](./channels.json) | Agents, automation | Structured data (schema in `schemas/`) |
 | [METHODOLOGY.md](./METHODOLOGY.md) | All | Sources, confidence grades and limits |
+| [SKILL.md](./SKILL.md) | OpenCode agents | Formal skill definition — routing, guardrails, cybersec/privacy enhancements |
 | [llms.txt](./llms.txt), [AGENTS.md](./AGENTS.md) | AI agents | Discovery manifest and safety rules |
 
 ## Quick start
