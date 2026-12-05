@@ -3,905 +3,164 @@ layout: default
 title: Status
 ---
 
-<!-- ============================================================
-     Woolworths Group Contacts — Status Page
-     Custom CSS: deep navy/slate + amber/gold, no Tailwind CDN
-     ============================================================ -->
-<style>
-/* ── Design Tokens ──────────────────────────────────────────── */
-:root {
-  --st-bg:            #f8fafc;
-  --st-surface:       #ffffff;
-  --st-surface-alt:   #f1f5f9;
-  --st-border:        #e2e8f0;
-  --st-text:          #0f172a;
-  --st-text-2:        #475569;
-  --st-text-3:        #94a3b8;
-  --st-primary:       #0f172a;
-  --st-primary-2:     #1e293b;
-  --st-accent:        #f59e0b;
-  --st-accent-hover:  #d97706;
-  --st-accent-light:  #fef3c7;
-  --st-accent-dark:   #78350f;
-  --st-safe:          #16a34a;
-  --st-safe-light:    #dcfce7;
-  --st-safe-dark:     #14532d;
-  --st-danger:        #dc2626;
-  --st-danger-light:  #fee2e2;
-  --st-danger-dark:   #991b1b;
-  --st-safe-bg:       #f0fdf4;
-  --st-safe-border:   #bbf7d0;
-  --st-danger-bg:     #fef2f2;
-  --st-danger-border: #fecaca;
-  --st-pending-bg:    #fffbeb;
-  --st-pending-border:#fde68a;
-  --st-pending-dark:  #92400e;
-  --st-unknown-bg:    #f8fafc;
-  --st-unknown-border:#e2e8f0;
-  --st-radius-sm:     6px;
-  --st-radius:        10px;
-  --st-radius-lg:     14px;
-  --st-radius-full:   9999px;
-  --st-shadow-sm:     0 1px 2px rgba(0,0,0,0.05);
-  --st-shadow:        0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
-  --st-shadow-lg:     0 10px 25px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.08);
-  --st-transition:    200ms ease;
-  --st-transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* ── Dark Mode Tokens ───────────────────────────────────────── */
-.dark {
-  --st-bg:            #0f172a;
-  --st-surface:       #1e293b;
-  --st-surface-alt:   #273449;
-  --st-border:        #334155;
-  --st-text:          #f1f5f9;
-  --st-text-2:        #94a3b8;
-  --st-text-3:        #64748b;
-  --st-accent-light:  #451a03;
-  --st-accent-dark:   #f59e0b;
-  --st-safe-light:    #052e16;
-  --st-danger-light:  #450a0a;
-  --st-danger-dark:   #fca5a5;
-  --st-safe-bg:       #052e16;
-  --st-safe-border:   #166534;
-  --st-danger-bg:     #450a0a;
-  --st-danger-border: #7f1d1d;
-  --st-pending-bg:    #451a03;
-  --st-pending-border:#78350f;
-  --st-pending-dark:  #fbbf24;
-  --st-unknown-bg:    #1e293b;
-  --st-unknown-border:#334155;
-}
-
-/* ── Page Hero ──────────────────────────────────────────────── */
-.st-hero {
-  background: linear-gradient(135deg, var(--st-primary) 0%, var(--st-primary-2) 100%);
-  border-radius: var(--st-radius-lg);
-  padding: 1.75rem 2rem;
-  margin-bottom: 1.75rem;
-  position: relative;
-  overflow: hidden;
-  transition: background var(--st-transition-slow);
-}
-
-.st-hero::before {
-  content: '';
-  position: absolute;
-  top: 0; right: 0; bottom: 0; left: 0;
-  background:
-    radial-gradient(ellipse at 85% 30%, rgba(245,158,11,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse at 15% 80%, rgba(22,163,74,0.06) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-.st-hero__row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  position: relative;
-}
-
-.st-hero__title {
-  font-size: 1.375rem;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.st-hero__subtitle {
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.65);
-  margin-top: 0.4rem;
-  line-height: 1.55;
-}
-
-/* ── Live Badge ─────────────────────────────────────────────── */
-.st-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--st-accent-dark);
-  background: var(--st-accent-light);
-  border: 1px solid var(--st-accent);
-  border-radius: var(--st-radius-full);
-  white-space: nowrap;
-  flex-shrink: 0;
-  position: relative;
-  transition: background var(--st-transition), color var(--st-transition), border-color var(--st-transition);
-}
-
-@keyframes stPulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.55; }
-}
-
-.st-live-badge__dot {
-  width: 8px; height: 8px;
-  background: var(--st-accent);
-  border-radius: 50%;
-  animation: stPulse 2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-.dark .st-live-badge { color: var(--st-accent); }
-.dark .st-live-badge__dot { background: var(--st-accent); }
-
-/* ── Status Section Card ────────────────────────────────────── */
-.st-section {
-  background: var(--st-surface);
-  border: 1px solid var(--st-border);
-  border-radius: var(--st-radius-lg);
-  overflow: hidden;
-  box-shadow: var(--st-shadow-sm);
-  margin-bottom: 1.5rem;
-  transition: box-shadow var(--st-transition), border-color var(--st-transition);
-  animation: stSlideUp 0.4s ease-out both;
-}
-
-.st-section:nth-child(1) { animation-delay: 0.05s; }
-.st-section:nth-child(2) { animation-delay: 0.12s; }
-.st-section:nth-child(3) { animation-delay: 0.19s; }
-.st-section:nth-child(4) { animation-delay: 0.26s; }
-.st-section:nth-child(5) { animation-delay: 0.33s; }
-
-@keyframes stSlideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.st-section:hover { box-shadow: var(--st-shadow-md); border-color: rgba(245,158,11,0.3); }
-
-.st-section__header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--st-border);
-  background: var(--st-surface-alt);
-  transition: background var(--st-transition), border-color var(--st-transition);
-}
-
-.st-section__icon {
-  font-size: 1.25rem;
-  flex-shrink: 0;
-}
-
-.st-section__title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--st-text);
-  line-height: 1.3;
-  flex: 1;
-}
-
-.st-section__count {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--st-text-3);
-  background: var(--st-border);
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--st-radius-full);
-  flex-shrink: 0;
-  transition: background var(--st-transition), color var(--st-transition);
-}
-
-.st-section__body { padding: 0; }
-
-/* ── Data Tables ────────────────────────────────────────────── */
-.st-table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.st-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-}
-
-.st-table thead {
-  background: var(--st-surface-alt);
-  border-bottom: 2px solid var(--st-border);
-  transition: background var(--st-transition), border-color var(--st-transition);
-}
-
-.st-table th {
-  text-align: left;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--st-text-3);
-  white-space: nowrap;
-  transition: color var(--st-transition);
-}
-
-.st-table td {
-  padding: 0.75rem 1.25rem;
-  border-bottom: 1px solid var(--st-border);
-  color: var(--st-text-2);
-  vertical-align: middle;
-  transition: border-color var(--st-transition), color var(--st-transition);
-}
-
-.st-table tbody tr { transition: background var(--st-transition); }
-.st-table tbody tr:hover { background: var(--st-surface-alt); }
-.st-table tbody tr:last-child td { border-bottom: none; }
-
-.st-table .cell-label {
-  font-weight: 600;
-  color: var(--st-text);
-  white-space: nowrap;
-  transition: color var(--st-transition);
-}
-
-.st-table .cell-mono {
-  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
-}
-
-.st-table a {
-  color: var(--st-accent);
-  text-decoration: none;
-  font-size: 0.875rem;
-  transition: color var(--st-transition);
-}
-
-.st-table a:hover { color: var(--st-accent-hover); text-decoration: underline; }
-
-/* ── Status Badges ──────────────────────────────────────────── */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.25rem 0.7rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  border-radius: var(--st-radius-full);
-  white-space: nowrap;
-  letter-spacing: 0.02em;
-  border: 1.5px solid transparent;
-}
-
-.badge--confirmed {
-  background: var(--st-safe-bg);
-  color: var(--st-safe);
-  border-color: var(--st-safe-border);
-}
-
-.badge--not-confirmed {
-  background: var(--st-danger-bg);
-  color: var(--st-danger);
-  border-color: var(--st-danger-border);
-}
-
-.badge--pending {
-  background: var(--st-pending-bg);
-  color: var(--st-pending-dark);
-  border-color: var(--st-pending-border);
-}
-
-.badge--unknown {
-  background: var(--st-unknown-bg);
-  color: var(--st-text-3);
-  border-color: var(--st-unknown-border);
-}
-
-.dark .badge--pending { color: var(--st-pending-dark); }
-.dark .badge--unknown { color: var(--st-text-3); }
-
-/* ── Section Type Indicator Strip ───────────────────────────── */
-.st-section::before {
-  content: '';
-  display: block;
-  height: 3px;
-  transition: background var(--st-transition-slow);
-}
-
-.st-section--overview::before      { background: linear-gradient(90deg, #3b82f6, #6366f1); }
-.st-section--statements::before    { background: linear-gradient(90deg, var(--st-accent), var(--st-accent-hover)); }
-.st-section--regulatory::before    { background: linear-gradient(90deg, #8b5cf6, #6366f1); }
-.st-section--remediation::before   { background: linear-gradient(90deg, var(--st-safe), #059669); }
-
-/* ── Remediation Summary Bar ────────────────────────────────── */
-.st-remediation-summary {
-  display: flex;
-  gap: 1.5rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--st-border);
-  background: var(--st-surface-alt);
-  flex-wrap: wrap;
-  align-items: center;
-  transition: background var(--st-transition), border-color var(--st-transition);
-}
-
-.st-remediation-summary__label {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--st-text-2);
-  margin-right: 0.25rem;
-  transition: color var(--st-transition);
-}
-
-.st-remediation-stat {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.8125rem;
-  color: var(--st-text-2);
-  transition: color var(--st-transition);
-}
-
-.st-remediation-stat__count {
-  font-size: 1.125rem;
-  font-weight: 800;
-  transition: color var(--st-transition);
-}
-
-.st-remediation-stat--safe .st-remediation-stat__count { color: var(--st-safe); }
-.st-remediation-stat--not-safe .st-remediation-stat__count { color: var(--st-danger); }
-.st-remediation-stat--pending .st-remediation-stat__count { color: var(--st-pending-dark); }
-.dark .st-remediation-stat--pending .st-remediation-stat__count { color: var(--st-pending-dark); }
-
-/* ── Loading Skeleton ───────────────────────────────────────── */
-@keyframes stShimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position:  200% 0; }
-}
-
-.st-skeleton {
-  background: linear-gradient(90deg, var(--st-border) 25%, var(--st-surface-alt) 50%, var(--st-border) 75%);
-  background-size: 200% 100%;
-  animation: stShimmer 1.6s infinite;
-  border-radius: var(--st-radius-sm);
-}
-
-/* ── Error State ────────────────────────────────────────────── */
-.st-error {
-  display: none;
-  background: var(--st-danger-light);
-  border: 1px solid var(--st-danger);
-  border-left: 4px solid var(--st-danger);
-  border-radius: var(--st-radius);
-  padding: 1rem 1.25rem;
-  color: var(--st-danger-dark);
-  font-size: 0.9375rem;
-  text-align: center;
-  margin-top: 1rem;
-}
-
-.st-error.is-visible { display: block; }
-.dark .st-error { background: var(--st-danger-light); color: var(--st-danger-dark); }
-
-/* ── Footer Meta ────────────────────────────────────────────── */
-.st-footer-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1.25rem;
-  border-top: 1px solid var(--st-border);
-  background: var(--st-surface-alt);
-  font-size: 0.75rem;
-  color: var(--st-text-3);
-  flex-wrap: wrap;
-  transition: background var(--st-transition), border-color var(--st-transition), color var(--st-transition);
-}
-
-.st-footer-meta a {
-  color: var(--st-accent);
-  font-weight: 600;
-  font-size: 0.75rem;
-  text-decoration: none;
-  transition: color var(--st-transition);
-}
-
-.st-footer-meta a:hover { color: var(--st-accent-hover); text-decoration: underline; }
-
-/* ── Source Link Chip ───────────────────────────────────────── */
-.st-source {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.75rem;
-  color: var(--st-text-3);
-  transition: color var(--st-transition);
-}
-
-.st-source__arrow {
-  transition: transform var(--st-transition);
-}
-
-.st-table a:hover .st-source__arrow { transform: translateX(2px); }
-
-/* ── Disclosure Note ────────────────────────────────────────── */
-.st-disclosure {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.875rem 1.25rem;
-  border-radius: var(--st-radius);
-  background: var(--st-accent-light);
-  border: 1px solid var(--st-accent);
-  font-size: 0.8125rem;
-  color: var(--st-accent-dark);
-  line-height: 1.55;
-  margin-top: 1.5rem;
-  transition: background var(--st-transition), border-color var(--st-transition), color var(--st-transition);
-}
-
-.dark .st-disclosure { background: var(--st-accent-light); color: var(--st-accent-dark); }
-.st-disclosure strong { color: inherit; }
-
-/* ── Accessible Focus States ───────────────────────────────── */
-.st-section, .btn, a, button, [role="tab"], .badge {
-  transition: background var(--st-transition), color var(--st-transition), border-color var(--st-transition), box-shadow var(--st-transition);
-}
-:focus-visible {
-  outline: 2.5px solid var(--st-accent);
-  outline-offset: 2px;
-  border-radius: var(--st-radius-sm);
-}
-a:focus:not(:focus-visible),
-button:focus:not(:focus-visible) { outline: none; }
-
-/* ── Print Styles ───────────────────────────────────────────── */
-@media print {
-  .st-hero, .st-live-badge, .st-section__header,
-  .st-remediation-summary, .st-footer-meta, .st-disclosure,
-  .site-header, .site-footer { display: none !important; }
-
-  .st-section {
-    box-shadow: none !important;
-    border: 1px solid #ccc !important;
-    break-inside: avoid;
-    margin-bottom: 1rem;
-  }
-
-  .st-section::before { display: none !important; }
-
-  body { background: #fff !important; color: #000 !important; }
-  .st-table th { color: #000 !important; background: #f5f5f5 !important; }
-  .st-table td { color: #000 !important; border-color: #ddd !important; }
-  .st-table a { color: #000 !important; text-decoration: none; }
-  .badge { border: 1px solid #999 !important; color: #000 !important; }
-  .badge--confirmed { background: #f0f0f0 !important; color: #14532d !important; }
-  .badge--not-confirmed { background: #f0f0f0 !important; color: #991b1b !important; }
-  .badge--pending { background: #f0f0f0 !important; color: #78350f !important; }
-  .st-section__title { color: #000 !important; }
-  .site-main { padding-top: 0 !important; }
-}
-</style>
-
-<!-- Skip-link -->
-<a href="#status-main" class="skip-link no-print">Skip to status board</a>
-
-<!-- Page Hero -->
-<div class="st-hero" role="banner" aria-label="Incident status dashboard">
-  <div class="st-hero__row">
-    <div>
-      <h1 class="st-hero__title">Live Status Board</h1>
-      <p class="st-hero__subtitle">
-        What is confirmed, unknown, and remediation status as of 5 December 2026.
-        Refresh for the latest. This is a living document.
-      </p>
+<div class="container" style="padding-top:2rem; padding-bottom:2rem;">
+  <header class="mb-3">
+    <h1>Live Status Board</h1>
+    <p class="text-muted" style="max-width:800px;">What is confirmed, unknown, and remediation status as of 5 December 2026. Refresh for the latest.</p>
+    <div class="hero__badge mt-2" id="lastUpdatedBadge">
+      <span aria-hidden="true">📅</span>
+      <span>Loading…</span>
     </div>
-    <div class="st-live-badge" aria-label="Last updated 5 December 2026 AEDT — living document">
-      <span class="st-live-badge__dot" aria-hidden="true"></span>
-      <span id="lastUpdatedBadge" aria-live="polite">Loading&#x2026;</span>
-    </div>
+  </header>
+
+  <div id="statusContent" class="flex" style="flex-direction:column; gap:2rem;">
+    <!-- Sections rendered by JS -->
+  </div>
+
+  <div id="statusError" class="hidden mt-2" style="background:var(--color-danger-bg); border:1px solid var(--color-danger-border); border-radius:var(--radius-md); padding:1.25rem; text-align:center; color:var(--color-danger-text);">
+    Unable to load STATUS.md. Please try refreshing the page.
   </div>
 </div>
 
-<!-- Main Content -->
-<main id="status-main" tabindex="-1">
-
-  <div id="statusContent">
-
-    <!-- Incident Overview -->
-    <section
-      class="st-section st-section--overview"
-      aria-labelledby="st-overview-title"
-      data-section="Incident overview"
-    >
-      <div class="st-section__header">
-        <span class="st-section__icon" aria-hidden="true">&#x1F4CB;</span>
-        <h2 class="st-section__title" id="st-overview-title">Incident overview</h2>
-        <span class="st-section__count" id="overviewCount" aria-label="0 items">0 items</span>
-      </div>
-      <div class="st-section__body">
-        <div class="st-table-wrap">
-          <table class="st-table" aria-label="Incident overview status table">
-            <thead><tr><th scope="col">Field</th><th scope="col">Status</th></tr></thead>
-            <tbody id="overviewBody" aria-live="polite">
-              <tr><td colspan="2"><div class="st-skeleton" style="height:2rem;margin:0.5rem 0;"></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Woolworths Public Statements -->
-    <section
-      class="st-section st-section--statements"
-      aria-labelledby="st-statements-title"
-      data-section="Woolworths public statements"
-    >
-      <div class="st-section__header">
-        <span class="st-section__icon" aria-hidden="true">&#x1F4F0;</span>
-        <h2 class="st-section__title" id="st-statements-title">Woolworths public statements</h2>
-        <span class="st-section__count" id="statementsCount" aria-label="0 statements">0 statements</span>
-      </div>
-      <div class="st-section__body">
-        <div class="st-table-wrap">
-          <table class="st-table" aria-label="Woolworths public statements table">
-            <thead>
-              <tr>
-                <th scope="col">Date</th>
-                <th scope="col">Statement</th>
-                <th scope="col">Source</th>
-              </tr>
-            </thead>
-            <tbody id="statementsBody" aria-live="polite">
-              <tr><td colspan="3"><div class="st-skeleton" style="height:2rem;margin:0.5rem 0;"></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Regulatory / Legal Status -->
-    <section
-      class="st-section st-section--regulatory"
-      aria-labelledby="st-regulatory-title"
-      data-section="Regulatory/legal status"
-    >
-      <div class="st-section__header">
-        <span class="st-section__icon" aria-hidden="true">&#x2696;&#xFE0F;</span>
-        <h2 class="st-section__title" id="st-regulatory-title">Regulatory / legal status</h2>
-        <span class="st-section__count" id="regulatoryCount" aria-label="0 items">0 items</span>
-      </div>
-      <div class="st-section__body">
-        <div class="st-table-wrap">
-          <table class="st-table" aria-label="Regulatory and legal status table">
-            <thead>
-              <tr>
-                <th scope="col">Obligation</th>
-                <th scope="col">Status</th>
-                <th scope="col">Next step</th>
-              </tr>
-            </thead>
-            <tbody id="regulatoryBody" aria-live="polite">
-              <tr><td colspan="3"><div class="st-skeleton" style="height:2rem;margin:0.5rem 0;"></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Remediation Status -->
-    <section
-      class="st-section st-section--remediation"
-      aria-labelledby="st-remediation-title"
-      data-section="Remediation status"
-    >
-      <div class="st-section__header">
-        <span class="st-section__icon" aria-hidden="true">&#x1F6E0;&#xFE0F;</span>
-        <h2 class="st-section__title" id="st-remediation-title">Remediation status</h2>
-        <span class="st-section__count" id="remediationCount" aria-label="0 items">0 items</span>
-      </div>
-
-      <!-- Summary bar — rendered after table loads -->
-      <div class="st-remediation-summary" id="remediationSummary" role="status" aria-live="polite" hidden>
-        <span class="st-remediation-summary__label">Progress:</span>
-        <span class="st-remediation-stat st-remediation-stat--safe" id="statConfirmed">
-          <span class="st-remediation-stat__count">0</span> &#x2705; confirmed
-        </span>
-        <span class="st-remediation-stat st-remediation-stat--not-safe" id="statNotConfirmed">
-          <span class="st-remediation-stat__count">0</span> &#x274C; not confirmed
-        </span>
-        <span class="st-remediation-stat st-remediation-stat--pending" id="statPending">
-          <span class="st-remediation-stat__count">0</span> &#x23F3; pending
-        </span>
-        <span class="st-remediation-stat" id="statUnknown">
-          <span class="st-remediation-stat__count">0</span> &#x26A0;&#xFE0F; unknown
-        </span>
-      </div>
-
-      <div class="st-section__body">
-        <div class="st-table-wrap">
-          <table class="st-table" aria-label="Remediation status table">
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody id="remediationBody" aria-live="polite">
-              <tr><td colspan="2"><div class="st-skeleton" style="height:2rem;margin:0.5rem 0;"></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer Meta -->
-    <div class="st-footer-meta" role="contentinfo" aria-label="Status page information">
-      <span>
-        &#x1F4CB; Source:
-        <a href="STATUS.md" target="_blank" rel="noopener noreferrer">STATUS.md</a>
-      </span>
-      <span style="color:var(--st-border);">|</span>
-      <span>This repo makes no finding that any obligation was breached. All status items are sourced from public statements.</span>
-    </div>
-
-    <!-- Disclosure Note -->
-    <div class="st-disclosure no-print" role="note" aria-label="Legal disclaimer">
-      <span aria-hidden="true">&#x1F6E1;&#xFE0F;</span>
-      <div>
-        <strong>Disclaimer:</strong> This page is a living document sourced from publicly available information.
-        It makes no finding that any obligation was breached and does not constitute legal or financial advice.
-        Refresh for the latest.
-      </div>
-    </div>
-
-  </div><!-- /statusContent -->
-
-  <!-- Error State -->
-  <div id="statusError" class="st-error" role="alert" aria-live="assertive">
-    &#x274C; Unable to load STATUS.md. Please try refreshing the page or check the file is accessible.
-  </div>
-
-</main>
-
-<!-- ============================================================
-     JavaScript — no external dependencies
-     ============================================================ -->
 <script>
-(function () {
-  'use strict';
-
-  /* ── Utilities ──────────────────────────────────────────── */
   function escapeHtml(text) {
-    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-    return String(text).replace(/[&<>"']/g, c => map[c]);
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
   }
 
-  /* ── Status Badge Classification ────────────────────────── */
-  function classifyStatus(text) {
-    const lower = String(text).toLowerCase();
-
-    if (/confirmed|✅/.test(lower)) return { cls: 'badge--confirmed',    icon: '✅' };
-    if (/not confirmed|not yet|not published|not determined|❌/.test(lower)) return { cls: 'not-confirmed', icon: '❌' };
-    if (/pending|ongoing|review possible|hearings|watch for|⏳/.test(lower))  return { cls: 'badge--pending',    icon: '⏳' };
-
-    return { cls: 'badge--unknown', icon: '⚠️' };
+  function getStatusBadge(text) {
+    const lower = text.toLowerCase();
+    let badgeClass = 'badge-unknown';
+    let icon = '⚠️';
+    if (lower.includes('confirmed') || lower.includes('✅')) {
+      badgeClass = 'badge-confirmed';
+      icon = '✅';
+    } else if (lower.includes('not confirmed') || lower.includes('not yet') || lower.includes('❌')) {
+      badgeClass = 'badge-not-confirmed';
+      icon = '❌';
+    } else if (lower.includes('pending') || lower.includes('ongoing') || lower.includes('⏳')) {
+      badgeClass = 'badge-pending';
+      icon = '⏳';
+    }
+    return '<span class="badge ' + badgeClass + '">' + icon + ' ' + escapeHtml(text) + '</span>';
   }
 
-  function renderBadge(text) {
-    const { cls, icon } = classifyStatus(text);
-    return '<span class="badge ' + cls + '" aria-label="' + escapeHtml(text) + '">' +
-           '<span aria-hidden="true">' + icon + '</span> ' +
-           escapeHtml(text) + '</span>';
-  }
-
-  /* ── Markdown Table Parser ──────────────────────────────── */
-  function parseMarkdownTables(md) {
-    const lines  = md.split('\n');
+  function parseMarkdownTable(md) {
+    const lines = md.split('\n');
     const tables = [];
-    let current   = null;
-    let inCode    = false;
+    let current = null;
+    let inCodeBlock = false;
+    let codeBlockChar = null;
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-
-      // Track code fences
-      if (/^```/.test(line)) {
-        inCode = !inCode;
+      if (line.trim().startsWith('```')) {
+        if (!inCodeBlock) { inCodeBlock = true; codeBlockChar = line.trim(); }
+        else { inCodeBlock = false; codeBlockChar = null; }
         continue;
       }
-      if (inCode) continue;
+      if (inCodeBlock) continue;
 
       if (line.includes('|') && line.trim().startsWith('|')) {
         if (!current) current = { headers: [], rows: [] };
+        let rawCells = line.split('|');
+        if (rawCells[0].trim() === '') rawCells.shift();
+        if (rawCells[rawCells.length - 1].trim() === '') rawCells.pop();
+        const clean = rawCells.map(c => c.trim());
 
-        // Strip outer pipes and split
-        let cells = line.split('|');
-        if (cells[0].trim() === '') cells.shift();
-        if (cells[cells.length - 1].trim() === '') cells.pop();
-        const clean = cells.map(c => c.trim());
-
-        // Skip separator rows (---|---|)
-        if (clean.every(c => /^[\-\s:]*$/.test(c))) continue;
-
+        if (line.trim().replace(/[|\-]/g, '').trim() === '' || clean.every(c => /^[\-\s:]+$/.test(c))) {
+          continue;
+        }
         if (!current.headers.length) {
           current.headers = clean;
         } else {
           current.rows.push(clean);
         }
-      } else if (current) {
-        tables.push(current);
-        current = null;
+      } else {
+        if (current) {
+          tables.push(current);
+          current = null;
+        }
       }
     }
     if (current) tables.push(current);
     return tables;
   }
 
-  /* ── Table Renderer ─────────────────────────────────────── */
-  function renderTable(table, statusColIndex) {
+  function renderTable(table) {
     const headers = table.headers || [];
-    const rows    = table.rows    || [];
-    let   html    = '';
-
+    const rows = table.rows || [];
+    const statusIdx = headers.findIndex(h => h.toLowerCase().includes('status'));
+    let html = '<div class="data-table-wrap"><div style="overflow-x:auto;"><table class="data-table">';
     html += '<thead><tr>';
     headers.forEach(h => {
       html += '<th scope="col">' + escapeHtml(h) + '</th>';
     });
     html += '</tr></thead><tbody>';
-
     rows.forEach(row => {
       html += '<tr>';
       row.forEach((cell, idx) => {
-        if (idx === statusColIndex) {
-          html += '<td>' + renderBadge(cell) + '</td>';
-        } else if (idx === 0) {
-          html += '<td class="cell-label">' + escapeHtml(cell) + '</td>';
-        } else if (idx === headers.length - 1 && headers.length > 2) {
-          // Likely a source/link column
-          const linked = cell.replace(
-            /\[([^\]]+)\]\(([^)]+)\)/,
-            '<a href="$2" target="_blank" rel="noopener noreferrer" class="st-source">$1 <span class="st-source__arrow" aria-hidden="true">→</span></a>'
-          );
-          html += '<td>' + (linked !== cell ? linked : escapeHtml(cell)) + '</td>';
+        if (idx === statusIdx) {
+          html += '<td>' + getStatusBadge(cell) + '</td>';
         } else {
-          html += '<td>' + escapeHtml(cell) + '</td>';
+          const cls = idx === 0 ? 'style="font-weight:600; color:var(--color-text-primary);"' : '';
+          html += '<td ' + cls + '>' + escapeHtml(cell) + '</td>';
         }
       });
       html += '</tr>';
     });
-
-    html += '</tbody>';
+    html += '</tbody></table></div></div>';
     return html;
   }
 
-  /* ── Section Renderer ───────────────────────────────────── */
-  const sectionTbodyMap = {
-    'incident overview':           'overviewBody',
-    'woolworths public statements': 'statementsBody',
-    'regulatory/legal status':     'regulatoryBody',
-    'remediation status':          'remediationBody',
-  };
+  function renderSection(title, content) {
+    const tables = parseMarkdownTable(content);
+    if (!tables.length) return '';
 
-  function renderSection(title, body) {
-    const tables = parseMarkdownTables(body);
-    if (!tables.length) return;
-
-    const tbodyId = sectionTbodyMap[title.toLowerCase()];
-    if (!tbodyId) return;
-
-    const tbody = document.getElementById(tbodyId);
-    if (!tbody) return;
-
-    // Build table HTML
-    let tableHtml = '<table class="st-table" aria-label="' + escapeHtml(title) + ' table">';
-    const table = tables[0];
-    const statusIdx = table.headers.findIndex(h => /status/i.test(h));
-    tableHtml += renderTable(table, statusIdx);
-    tableHtml += '</table>';
-
-    tbody.innerHTML = tableHtml;
-
-    // Update count badge
-    const countMap = {
-      overviewBody:       'overviewCount',
-      statementsBody:     'statementsCount',
-      regulatoryBody:     'regulatoryCount',
-      remediationBody:    'remediationCount',
-    };
-    const countId = countMap[tbodyId];
-    if (countId) {
-      const countEl = document.getElementById(countId);
-      if (countEl) {
-        const rowCount = table.rows.length;
-        countEl.textContent = rowCount + (rowCount === 1 ? ' item' : ' items');
-        countEl.setAttribute('aria-label', countEl.textContent);
-      }
-    }
-
-    // Remediation summary bar
-    if (tbodyId === 'remediationBody') {
-      buildRemediationSummary(table, statusIdx);
-    }
-  }
-
-  function buildRemediationSummary(table, statusIdx) {
-    let confirmed = 0, notConfirmed = 0, pending = 0, unknown = 0;
-
-    table.rows.forEach(row => {
-      const cell = row[statusIdx] || '';
-      const lower = cell.toLowerCase();
-      if (/confirmed|✅/.test(lower)) confirmed++;
-      else if (/not confirmed|not yet|not published|not determined|❌/.test(lower)) notConfirmed++;
-      else if (/pending|ongoing|review possible|hearings|watch for|⏳/.test(lower)) pending++;
-      else unknown++;
+    let html = '<section class="status-section" aria-labelledby="section-' + escapeHtml(title.replace(/[^a-z0-9]/gi, '')) + '">';
+    html += '<div class="status-section__header">';
+    html += '<span class="status-section__icon" aria-hidden="true">📋</span>';
+    html += '<h2 id="section-' + escapeHtml(title.replace(/[^a-z0-9]/gi, '')) + '" class="status-section__title">' + escapeHtml(title) + '</h2>';
+    html += '</div>';
+    tables.forEach(t => {
+      html += renderTable(t);
     });
-
-    const total = table.rows.length;
-
-    const setCount = (id, n) => {
-      const el = document.getElementById(id);
-      if (el) el.querySelector('.st-remediation-stat__count').textContent = n;
-    };
-
-    setCount('statConfirmed',    confirmed);
-    setCount('statNotConfirmed', notConfirmed);
-    setCount('statPending',      pending);
-    setCount('statUnknown',      unknown);
-
-    const summary = document.getElementById('remediationSummary');
-    if (summary && total > 0) summary.removeAttribute('hidden');
+    html += '</section>';
+    return html;
   }
 
-  /* ── Status Page Loader ──────────────────────────────────── */
   async function loadStatus() {
     try {
-      const res = await fetch('STATUS.md', { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status + ' — ' + res.statusText);
-
+      const res = await fetch('STATUS.md', {cache: 'no-store'});
+      if (!res.ok) throw new Error('Failed to load STATUS.md');
       const text = await res.text();
 
-      // Extract "Last updated" line
+      // Extract last_updated if present
       const match = text.match(/Last updated:\s*([^\n]+)/);
       if (match) {
-        const badge = document.getElementById('lastUpdatedBadge');
-        if (badge) badge.innerHTML = '<span aria-hidden="true">&#x1F4C5;</span> ' + escapeHtml(match[1].trim());
+        document.getElementById('lastUpdatedBadge').innerHTML = '<span aria-hidden="true">📅</span><span>LAST UPDATED: ' + escapeHtml(match[1].trim()) + '</span>';
       }
 
-      // Split into sections by ## headers
-      const rawSections = text.split(/^## /m).filter(s => s.trim());
-      const container   = document.getElementById('statusContent');
+      // Split into sections by h2
+      const sections = text.split(/^## /m).filter(s => s.trim());
+      const container = document.getElementById('statusContent');
+      container.innerHTML = '';
 
-      rawSections.forEach(sec => {
+      sections.forEach(sec => {
         const lines = sec.split('\n');
         const title = lines[0].replace(/[#\s]/g, '').trim();
-        const body  = lines.slice(1).join('\n').trim();
-        renderSection(title, body);
+        const body = lines.slice(1).join('\n').trim();
+        const rendered = renderSection(title, body);
+        if (rendered) {
+          container.insertAdjacentHTML('beforeend', rendered);
+        }
       });
-
     } catch (err) {
-      document.getElementById('statusError').classList.add('is-visible');
-      console.error('[status] Failed to load STATUS.md:', err);
+      document.getElementById('statusError').classList.remove('hidden');
+      console.error(err);
     }
   }
 
   loadStatus();
-
-})();
 </script>
