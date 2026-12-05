@@ -4,205 +4,221 @@ title: Home
 ---
 
 <!-- Scam Warning Banner -->
-<div class="bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 dark:border-red-400 p-4 mb-6 no-print" role="alert" aria-live="polite">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-start">
-      <span class="text-red-500 dark:text-red-400 text-xl mr-3" aria-hidden="true">⚠️</span>
-      <div>
-        <p class="text-sm font-semibold text-red-800 dark:text-red-300">SCAM ALERT</p>
-        <p class="text-sm text-red-700 dark:text-red-400 mt-1">
-          Woolworths will <strong>never</strong> ask for passwords, card details, bank accounts, Medicare numbers, or OTPs. If you receive an unexpected message, do not click links. Forward suspicious emails/SMS to <a href="mailto:hoax@woolworths.com.au" class="underline font-medium hover:text-red-600">hoax@woolworths.com.au</a>.
-        </p>
-      </div>
-    </div>
+<div class="scam-banner no-print" role="alert" aria-live="polite">
+  <span class="scam-banner__icon" aria-hidden="true">⚠️</span>
+  <div>
+    <p class="scam-banner__title">SCAM ALERT</p>
+    <p>Woolworths will <strong>never</strong> ask for passwords, card details, bank accounts, Medicare numbers, or OTPs. If you receive an unexpected message, do not click links. Forward suspicious emails/SMS to <a href="mailto:hoax@woolworths.com.au">hoax@woolworths.com.au</a>.</p>
   </div>
 </div>
 
-<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <!-- Header -->
-  <header class="text-center mb-12">
-    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-      Woolworths Group Cyber Incident — Public Contacts & Accountability Kit
-    </h1>
-    <p class="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-      Independent public contacts, accountability kit, and reusable templates for Everyday Rewards members and ASX:WOW shareholders following the customer database cyber security incident disclosed on 4 December 2026.
-    </p>
-    <div class="mt-4 inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">
+<!-- Hero Section -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero__badge">
       <span aria-hidden="true">📅</span>
-      <span class="ml-2">LAST UPDATED: 5 December 2026</span>
+      <span>LAST UPDATED: 5 December 2026</span>
     </div>
-  </header>
+    <h1 id="hero-title" class="hero__title">Woolworths Group Cyber Incident — Public Contacts & Accountability Kit</h1>
+    <p class="hero__subtitle">Independent public contacts, accountability kit, and reusable templates for Everyday Rewards members and ASX:WOW shareholders following the customer database cyber security incident disclosed on 4 December 2026.</p>
+  </div>
+</section>
+
+<div class="container" style="padding-top:2rem; padding-bottom:2rem;">
 
   <!-- Audience Cards -->
-  <section aria-labelledby="audience-heading" class="mb-12">
-    <h2 id="audience-heading" class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Who is this for?</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  <section aria-labelledby="audience-heading" class="mb-3">
+    <h2 id="audience-heading" class="text-center mb-2">Who is this for?</h2>
+    <p class="text-center text-muted" style="max-width:600px; margin:0 auto 1.5rem;">Tailored resources for different audiences affected by the Woolworths Group cyber incident.</p>
+    <div class="flex" style="flex-wrap:wrap; margin:0 -0.75rem;">
       <!-- Members -->
-      <article class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow print-break-inside-avoid">
-        <div class="text-4xl mb-4" aria-hidden="true">👤</div>
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Everyday Rewards Members</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Find breach notification templates, identity protection guidance, and exact contacts if your data may have been accessed.</p>
-        <a href="/contacts.html" class="text-blue-600 dark:text-blue-400 hover:underline font-medium text-sm">Find contacts →</a>
-      </article>
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">👤</div>
+          <h3 class="card__title">Everyday Rewards Members</h3>
+          <p class="card__text">Find breach notification templates, identity protection guidance, and exact contacts if your data may have been accessed.</p>
+          <a href="/contacts.html" class="card__link">Find contacts &rarr;</a>
+        </article>
+      </div>
 
       <!-- Shareholders -->
-      <article class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow print-break-inside-avoid">
-        <div class="text-4xl mb-4" aria-hidden="true">📈</div>
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Shareholders (ASX:WOW)</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Governance enquiry templates, Board Risk Committee contacts, and ASX continuous disclosure information.</p>
-        <a href="/templates.html" class="text-blue-600 dark:text-blue-400 hover:underline font-medium text-sm">Get template →</a>
-      </article>
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">📈</div>
+          <h3 class="card__title">Shareholders (ASX:WOW)</h3>
+          <p class="card__text">Governance enquiry templates, Board Risk Committee contacts, and ASX continuous disclosure information.</p>
+          <a href="/templates.html" class="card__link">Get template &rarr;</a>
+        </article>
+      </div>
 
       <!-- Scam Victims -->
-      <article class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow print-break-inside-avoid">
-        <div class="text-4xl mb-4" aria-hidden="true">🎣</div>
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Scam Victims</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Confirmed scam vectors, red flags, and official reporting channels to protect yourself after the breach.</p>
-        <a href="/SCAM-ALERTS.md" class="text-blue-600 dark:text-blue-400 hover:underline font-medium text-sm">View alerts →</a>
-      </article>
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">🎣</div>
+          <h3 class="card__title">Scam Victims</h3>
+          <p class="card__text">Confirmed scam vectors, red flags, and official reporting channels to protect yourself after the breach.</p>
+          <a href="/SCAM-ALERTS.md" class="card__link">View alerts &rarr;</a>
+        </article>
+      </div>
 
       <!-- Security Researchers -->
-      <article class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow print-break-inside-avoid">
-        <div class="text-4xl mb-4" aria-hidden="true">🔍</div>
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Security Researchers</h3>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Responsible vulnerability disclosure process and direct contact route for reporting security issues.</p>
-        <a href="mailto:vulnerabilitydisclosure@woolworths.com.au" class="text-blue-600 dark:text-blue-400 hover:underline font-medium text-sm">Disclose vulnerability →</a>
-      </article>
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">🔍</div>
+          <h3 class="card__title">Security Researchers</h3>
+          <p class="card__text">Responsible vulnerability disclosure process and direct contact route for reporting security issues.</p>
+          <a href="mailto:vulnerabilitydisclosure@woolworths.com.au" class="card__link">Disclose vulnerability &rarr;</a>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- Quick Links -->
-  <section aria-labelledby="quicklinks-heading" class="mb-12">
-    <h2 id="quicklinks-heading" class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Quick Links</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <a href="/QUICKSTART.md" class="block bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-5 hover:border-blue-500 dark:hover:border-blue-400 transition-colors no-underline">
-        <span class="text-2xl block mb-2" aria-hidden="true">🚀</span>
-        <span class="font-semibold text-gray-900 dark:text-white block">QUICKSTART</span>
-        <span class="text-sm text-gray-600 dark:text-gray-400 block mt-1">One-page shareable summary with exact contacts and actions</span>
-      </a>
-      <a href="/FAQ.md" class="block bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-5 hover:border-blue-500 dark:hover:border-blue-400 transition-colors no-underline">
-        <span class="text-2xl block mb-2" aria-hidden="true">❓</span>
-        <span class="font-semibold text-gray-900 dark:text-white block">FAQ</span>
-        <span class="text-sm text-gray-600 dark:text-gray-400 block mt-1">20+ Q&A on breach, scams, identity protection, shareholder rights</span>
-      </a>
-      <a href="/status.html" class="block bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-5 hover:border-blue-500 dark:hover:border-blue-400 transition-colors no-underline">
-        <span class="text-2xl block mb-2" aria-hidden="true">📊</span>
-        <span class="font-semibold text-gray-900 dark:text-white block">Status Board</span>
-        <span class="text-sm text-gray-600 dark:text-gray-400 block mt-1">Live-feeling status board: confirmed, unknown, and remediation</span>
-      </a>
-      <a href="/SCAM-ALERTS.md" class="block bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-5 hover:border-blue-500 dark:hover:border-blue-400 transition-colors no-underline">
-        <span class="text-2xl block mb-2" aria-hidden="true">🛡️</span>
-        <span class="font-semibold text-gray-900 dark:text-white block">Scam Alerts</span>
-        <span class="text-sm text-gray-600 dark:text-gray-400 block mt-1">Confirmed scam vectors, red flags, and reporting links</span>
-      </a>
+  <section aria-labelledby="quicklinks-heading" class="mb-3">
+    <h2 id="quicklinks-heading" class="text-center mb-2">Quick Links</h2>
+    <p class="text-center text-muted" style="max-width:600px; margin:0 auto 1.5rem;">Essential resources at a glance.</p>
+    <div class="flex" style="flex-wrap:wrap; margin:0 -0.75rem;">
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <a href="/QUICKSTART.md" class="quick-link">
+          <span class="quick-link__icon" aria-hidden="true">🚀</span>
+          <span>
+            <span class="quick-link__title">QUICKSTART</span>
+            <span class="quick-link__desc">One-page shareable summary with exact contacts and actions</span>
+          </span>
+        </a>
+      </div>
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <a href="/FAQ.md" class="quick-link">
+          <span class="quick-link__icon" aria-hidden="true">❓</span>
+          <span>
+            <span class="quick-link__title">FAQ</span>
+            <span class="quick-link__desc">20+ Q&A on breach, scams, identity protection, shareholder rights</span>
+          </span>
+        </a>
+      </div>
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <a href="/status.html" class="quick-link">
+          <span class="quick-link__icon" aria-hidden="true">📊</span>
+          <span>
+            <span class="quick-link__title">Status Board</span>
+            <span class="quick-link__desc">Live-feeling status board: confirmed, unknown, and remediation</span>
+          </span>
+        </a>
+      </div>
+      <div style="width:calc(25% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <a href="/SCAM-ALERTS.md" class="quick-link">
+          <span class="quick-link__icon" aria-hidden="true">🛡️</span>
+          <span>
+            <span class="quick-link__title">Scam Alerts</span>
+            <span class="quick-link__desc">Confirmed scam vectors, red flags, and reporting links</span>
+          </span>
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- Key Contact Boxes -->
-  <section aria-labelledby="contacts-heading" class="mb-12">
-    <h2 id="contacts-heading" class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Key Contact Routes</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <section aria-labelledby="contacts-heading" class="mb-3">
+    <h2 id="contacts-heading" class="text-center mb-2">Key Contact Routes</h2>
+    <p class="text-center text-muted" style="max-width:600px; margin:0 auto 1.5rem;">Direct public channels for breach-related enquiries and reporting.</p>
+    <div class="flex" style="flex-wrap:wrap; margin:0 -0.75rem;">
+
       <!-- Privacy -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 print-break-inside-avoid">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-900 dark:text-white flex items-center">
-            <span class="mr-2" aria-hidden="true">🔒</span>
-            Privacy Officer
-          </h3>
-        </div>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Individual breach notification, APP 11 enquiries, privacy complaints, data access requests</p>
-        <div class="space-y-2">
-          <a href="mailto:privacy@woolworths.com.au" class="flex items-center text-sm font-mono bg-gray-50 dark:bg-gray-700 rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors break-all">
-            <span class="mr-2" aria-hidden="true">📧</span>
-            privacy@woolworths.com.au
-          </a>
-          <p class="text-sm text-gray-500 dark:text-gray-400 flex items-center">
-            <span class="mr-2" aria-hidden="true">📞</span>
-            1300 908 631
-          </p>
+      <div style="width:calc(50% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <div class="contact-box">
+          <div class="contact-box__header">
+            <span class="contact-box__icon" aria-hidden="true">🔒</span>
+            <span class="contact-box__title">Privacy Officer</span>
+          </div>
+          <p class="contact-box__desc">Individual breach notification, APP 11 enquiries, privacy complaints, data access requests</p>
+          <div class="contact-box__detail">
+            <span aria-hidden="true">📧</span>
+            <a href="mailto:privacy@woolworths.com.au">privacy@woolworths.com.au</a>
+          </div>
+          <div class="contact-box__detail">
+            <span aria-hidden="true">📞</span>
+            <span>1300 908 631</span>
+          </div>
         </div>
       </div>
 
       <!-- Company Secretariat -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 print-break-inside-avoid">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-900 dark:text-white flex items-center">
-            <span class="mr-2" aria-hidden="true">🏛️</span>
-            Company Secretariat
-          </h3>
-        </div>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Shareholder governance enquiries, Board Risk Committee correspondence, ASX governance matters</p>
-        <div class="space-y-2">
-          <a href="mailto:companysecretariat@woolworths.com.au" class="flex items-center text-sm font-mono bg-gray-50 dark:bg-gray-700 rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors break-all">
-            <span class="mr-2" aria-hidden="true">📧</span>
-            companysecretariat@woolworths.com.au
-          </a>
+      <div style="width:calc(50% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <div class="contact-box">
+          <div class="contact-box__header">
+            <span class="contact-box__icon" aria-hidden="true">🏛️</span>
+            <span class="contact-box__title">Company Secretariat</span>
+          </div>
+          <p class="contact-box__desc">Shareholder governance enquiries, Board Risk Committee correspondence, ASX governance matters</p>
+          <div class="contact-box__detail">
+            <span aria-hidden="true">📧</span>
+            <a href="mailto:companysecretariat@woolworths.com.au">companysecretariat@woolworths.com.au</a>
+          </div>
         </div>
       </div>
 
       <!-- Scam Reports -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 print-break-inside-avoid">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-900 dark:text-white flex items-center">
-            <span class="mr-2" aria-hidden="true">🎣</span>
-            Scam & Phishing Reports
-          </h3>
-        </div>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Reporting suspicious emails or SMS impersonating Woolworths</p>
-        <div class="space-y-2">
-          <a href="mailto:hoax@woolworths.com.au" class="flex items-center text-sm font-mono bg-gray-50 dark:bg-gray-700 rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors break-all">
-            <span class="mr-2" aria-hidden="true">📧</span>
-            hoax@woolworths.com.au
-          </a>
+      <div style="width:calc(50% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <div class="contact-box">
+          <div class="contact-box__header">
+            <span class="contact-box__icon" aria-hidden="true">🎣</span>
+            <span class="contact-box__title">Scam & Phishing Reports</span>
+          </div>
+          <p class="contact-box__desc">Reporting suspicious emails or SMS impersonating Woolworths</p>
+          <div class="contact-box__detail">
+            <span aria-hidden="true">📧</span>
+            <a href="mailto:hoax@woolworths.com.au">hoax@woolworths.com.au</a>
+          </div>
         </div>
       </div>
 
       <!-- Vulnerability Disclosure -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 print-break-inside-avoid">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-900 dark:text-white flex items-center">
-            <span class="mr-2" aria-hidden="true">🔍</span>
-            Cyber Vulnerability Disclosure
-          </h3>
-        </div>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Reporting security vulnerabilities responsibly</p>
-        <div class="space-y-2">
-          <a href="mailto:vulnerabilitydisclosure@woolworths.com.au" class="flex items-center text-sm font-mono bg-gray-50 dark:bg-gray-700 rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors break-all">
-            <span class="mr-2" aria-hidden="true">📧</span>
-            vulnerabilitydisclosure@woolworths.com.au
-          </a>
+      <div style="width:calc(50% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <div class="contact-box">
+          <div class="contact-box__header">
+            <span class="contact-box__icon" aria-hidden="true">🔍</span>
+            <span class="contact-box__title">Cyber Vulnerability Disclosure</span>
+          </div>
+          <p class="contact-box__desc">Reporting security vulnerabilities responsibly</p>
+          <div class="contact-box__detail">
+            <span aria-hidden="true">📧</span>
+            <a href="mailto:vulnerabilitydisclosure@woolworths.com.au">vulnerabilitydisclosure@woolworths.com.au</a>
+          </div>
         </div>
       </div>
 
       <!-- Whistleblower -->
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 print-break-inside-avoid">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-900 dark:text-white flex items-center">
-            <span class="mr-2" aria-hidden="true">🛡️</span>
-            Whistleblower Protection Officer
-          </h3>
-        </div>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Formal protected disclosures only (Speak Up)</p>
-        <div class="space-y-2">
-          <a href="mailto:WPOfficer@Woolworths.com.au" class="flex items-center text-sm font-mono bg-gray-50 dark:bg-gray-700 rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors break-all">
-            <span class="mr-2" aria-hidden="true">📧</span>
-            WPOfficer@Woolworths.com.au
-          </a>
-          <p class="text-sm text-gray-500 dark:text-gray-400 flex items-center">
-            <span class="mr-2" aria-hidden="true">📞</span>
-            1800 334 319 (Team Member) / 1800 772 173 (Supplier)
-          </p>
+      <div style="width:calc(50% - 1.5rem); margin:0 0.75rem 1.5rem;">
+        <div class="contact-box">
+          <div class="contact-box__header">
+            <span class="contact-box__icon" aria-hidden="true">🛡️</span>
+            <span class="contact-box__title">Whistleblower Protection Officer</span>
+          </div>
+          <p class="contact-box__desc">Formal protected disclosures only (Speak Up)</p>
+          <div class="contact-box__detail">
+            <span aria-hidden="true">📧</span>
+            <a href="mailto:WPOfficer@Woolworths.com.au">WPOfficer@Woolworths.com.au</a>
+          </div>
+          <div class="contact-box__detail">
+            <span aria-hidden="true">📞</span>
+            <span>1800 334 319 (Team Member) / 1800 772 173 (Supplier)</span>
+          </div>
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- Disclaimer -->
-  <section class="border-t border-gray-200 dark:border-gray-700 pt-8 mt-8 no-print">
-    <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
-      <p class="text-sm text-yellow-800 dark:text-yellow-200 text-center">
-        <strong>Disclaimer:</strong> Publicly available information and general correspondence templates only. Not legal or financial advice. No private personal data, home addresses, mobile numbers or unverified individual emails are included.
-      </p>
+  <section class="no-print" aria-labelledby="disclaimer-heading">
+    <h2 id="disclaimer-heading" class="sr-only">Disclaimer</h2>
+    <div class="alert alert--warning">
+      <span class="alert__icon" aria-hidden="true">⚠️</span>
+      <div>
+        <p class="alert__title">Disclaimer</p>
+        <p><strong>Disclaimer:</strong> Publicly available information and general correspondence templates only. Not legal or financial advice. No private personal data, home addresses, mobile numbers or unverified individual emails are included.</p>
+      </div>
     </div>
   </section>
+
 </div>

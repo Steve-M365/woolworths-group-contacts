@@ -1,54 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Check if your email was affected by the Woolworths Group December 2026 cyber incident. Uses HaveIBeenPwned — privacy-first, no server-side storage.">
   <title>Breach Monitor — Woolworths Group Contacts</title>
-
-  <!-- Tailwind CSS (CDN) — class-based dark mode -->
-  <script src="https://cdn.tailwindcss.com">
-    // Tailwind v3 CDN: configure dark mode for class toggling
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['system-ui', 'sans-serif'] },
-        },
-      },
-    };
-  </script>
-
-  <!-- Custom styles (CSS custom properties, component styles) -->
   <link rel="stylesheet" href="monitor.css">
-
-  <!-- Open Graph / social share (no tracking pixels) -->
   <meta property="og:title" content="Breach Monitor — Woolworths Group Contacts">
   <meta property="og:description" content="Check if your email was affected by the Woolworths Group cyber incident. Privacy-first, no server-side storage.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0f172a">
 </head>
 
-<body class="bg-slate-900 text-slate-100 min-h-screen antialiased">
+<body class="antialiased">
 
-  <!-- ── Skip to main content (accessibility) ──────────────────────── -->
+  <!-- Skip to main content -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- HEADER                                                          -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Header -->
   <header class="site-header no-print" role="banner">
-    <div style="display:flex;justify-content:center;gap:1rem;margin-bottom:.75rem;">
-      <a href="../index.html"
-         style="color:#94a3b8;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;"
-         aria-label="Back to main documentation">
+    <div class="site-header__actions">
+      <a href="../index.html" class="site-header__back" aria-label="Back to main documentation">
         ← Back to docs
       </a>
-      <button id="theme-toggle"
-              aria-label="Toggle light/dark mode"
-              title="Toggle light/dark mode"
-              style="background:none;border:1px solid #334155;border-radius:9999px;padding:.25rem .7rem;
-                     color:#94a3b8;font-size:.85rem;cursor:pointer;font-family:inherit;">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
         🌙
       </button>
     </div>
@@ -60,12 +35,10 @@
     </p>
   </header>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- MAIN CONTENT                                                    -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Main Content -->
   <main id="main-content" class="container" role="main" tabindex="-1">
 
-    <!-- ── Disclaimer ──────────────────────────────────────────────── -->
+    <!-- Disclaimer -->
     <div class="disclaimer no-print" role="alert" aria-live="polite">
       <span class="disclaimer__icon" aria-hidden="true">⚠️</span>
       <p>
@@ -74,12 +47,11 @@
         This is <strong>not an official Woolworths tool</strong> and is provided
         as an independent public-interest resource by the
         <a href="https://github.com/Steve-M365/woolworths-group-contacts"
-           target="_blank" rel="noopener"
-           style="color:#fcd34d;text-decoration:underline;">woolworths-group-contacts</a> project.
+           target="_blank" rel="noopener">woolworths-group-contacts</a> project.
       </p>
     </div>
 
-    <!-- ── Check form ──────────────────────────────────────────────── -->
+    <!-- Check Form -->
     <div class="card no-print">
       <h2 class="card__title">
         <span aria-hidden="true">📧</span> Email address
@@ -88,9 +60,7 @@
       <form id="check-form" novalidate autocomplete="off">
         <!-- Email -->
         <div class="form-group">
-          <label for="email-input" class="required">
-            Email address
-          </label>
+          <label for="email-input" class="required">Email address</label>
           <input
             type="email"
             id="email-input"
@@ -109,18 +79,13 @@
         </div>
 
         <!-- Optional API key -->
-        <details class="form-group" style="margin-top:1rem;">
-          <summary
-            style="cursor:pointer;font-size:.85rem;font-weight:600;color:#94a3b8;
-                   user-select:none;list-style:none;display:flex;align-items:center;gap:.3rem;">
-            <span aria-hidden="true">🔑</span> HIBP API key <span style="font-weight:400;">(optional — removes rate limits)</span>
-            <span style="font-size:.75rem;color:#64748b;margin-left:.25rem;">[click to expand]</span>
+        <details class="form-group">
+          <summary class="api-key-summary">
+            <span aria-hidden="true">🔑</span> HIBP API key <span class="api-key-summary__optional">(optional — removes rate limits)</span>
           </summary>
-          <div style="margin-top:.6rem;">
-            <label for="api-key-input" style="font-size:.8rem;color:#94a3b8;">
-              API key
-            </label>
-            <div style="display:flex;gap:.5rem;margin-top:.3rem;">
+          <div class="api-key-details">
+            <label for="api-key-input">API key</label>
+            <div class="api-key-row">
               <input
                 type="password"
                 id="api-key-input"
@@ -128,7 +93,6 @@
                 class="form-input"
                 placeholder="Paste your HIBP API key here"
                 autocomplete="off"
-                style="flex:1;"
                 aria-describedby="api-key-hint"
               >
               <button
@@ -140,16 +104,14 @@
               >🙈 Hide</button>
             </div>
             <p id="api-key-hint" class="form-hint">
-              Get a free key at <a href="https://haveibeenpwned.com/API/Key"
-              target="_blank" rel="noopener"
-              style="color:#818cf8;">haveibeenpwned.com/API/Key</a>.
+              Get a free key at <a href="https://haveibeenpwned.com/API/Key" target="_blank" rel="noopener">haveibeenpwned.com/API/Key</a>.
               Keys are never stored by this page.
             </p>
           </div>
         </details>
 
         <!-- Submit -->
-        <div style="margin-top:1.25rem;">
+        <div class="form-group">
           <button type="submit" id="check-btn" class="btn">
             <span id="check-btn-spinner" class="spinner" style="display:none;" aria-hidden="true"></span>
             <span id="check-btn-text">Check</span>
@@ -157,14 +119,14 @@
         </div>
 
         <!-- Note about CORS / privacy -->
-        <p class="form-hint" style="margin-top:.6rem;font-size:.78rem;color:#64748b;">
+        <p class="form-hint">
           Your browser connects directly to haveibeenpwned.com via HTTPS.
           No intermediary server sees your email.
         </p>
       </form>
     </div>
 
-    <!-- ── Results panel ────────────────────────────────────────────── -->
+    <!-- Results Panel -->
     <section id="results-panel"
              aria-live="polite"
              aria-atomic="false"
@@ -188,31 +150,28 @@
 
   </main>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- FOOTER                                                          -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <p>
       <strong>Not affiliated with Woolworths Group.</strong><br>
       Independent public-interest resource —
-      <a href="https://github.com/Steve-M365/woolworths-group-contacts"
-         target="_blank" rel="noopener">github.com/Steve-M365/woolworths-group-contacts</a>
+      <a href="https://github.com/Steve-M365/woolworths-group-contacts" target="_blank" rel="noopener">github.com/Steve-M365/woolworths-group-contacts</a>
     </p>
-    <p style="margin-top:.4rem;">
+    <p>
       Breach data: <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">HaveIBeenPwned</a> ·
       <a href="darkweb-guide.html">Dark-web guide</a> ·
       <a href="../README.md">README</a>
     </p>
-    <p style="margin-top:.4rem;font-size:.75rem;color:#64748b;">
+    <p>
       This page makes no finding that any legal obligation was breached.
       Data sourced from public statements. Not legal or financial advice.
     </p>
   </footer>
 
-  <!-- ── Main script ──────────────────────────────────────────────── -->
+  <!-- Main script -->
   <script src="monitor.js" defer></script>
 
-  <!-- Prevent form submit from reloading page (belt-and-suspenders) -->
+  <!-- Prevent form submit from reloading page -->
   <script defer>
     document.addEventListener('DOMContentLoaded', function () {
       var form = document.getElementById('check-form');
