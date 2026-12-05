@@ -1,6 +1,10 @@
 # Changelog
 
+<!-- LAST_UPDATED: 2026-12-05 -->
+
 ## 2026-12-05
+- Added FAQ.md, QUICKSTART.md, SCAM-ALERTS.md, STATUS.md, SHAREHOLDER-GUIDE.md, COMPANY-STATEMENTS.md, OFFICIAL-SOURCES.md.
+- Enhanced CONTRIBUTING.md with validation commands, developer notes, and stale-data workflow.
 - Added Caroline Israel (Chief Transformation & Strategy Officer, appointed Jul 2026) and Alan Beacham (Chief Supply Chain Officer & MD Primary Connect, appointed Feb 2026).
 - Added LinkedIn profile URLs for all 14 current GEC members and non-ExCo tracked executives; added Investor Day 2026 PDF, ASX appointment announcements, FY26 earnings call transcripts and Annual Report as sources.
 - Updated titles:

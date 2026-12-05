@@ -1,5 +1,7 @@
 # Woolworths Group (Australia) — Public Contacts & Accountability Kit
 
+<!-- LAST_UPDATED: 2026-12-05 -->
+
 *Last updated: 5 December 2026. Independent, personal project. Not affiliated with Woolworths Group Limited or with the author's employer.*
 
 Publicly sourced leadership directory, official contact channels, factual incident timeline and reusable templates for Everyday Rewards members, ASX: WOW shareholders and organisations assessing third-party risk, following the customer database cyber security incident disclosed on 4 December 2026.
@@ -10,25 +12,34 @@ Publicly sourced leadership directory, official contact channels, factual incide
 
 | File | Audience | Purpose |
 |---|---|---|
+| [QUICKSTART.md](./QUICKSTART.md) | All | One-page shareable summary with exact contacts and actions |
+| [FAQ.md](./FAQ.md) | Members, shareholders | 20+ Q&A on breach, scams, identity protection, shareholder rights |
+| [STATUS.md](./STATUS.md) | All | Live-feeling status board: what is confirmed, unknown, and remediation status |
+| [SCAM-ALERTS.md](./SCAM-ALERTS.md) | Members | Confirmed scam vectors, red flags, and reporting links |
 | [PARTNER-BRIEF.md](./PARTNER-BRIEF.md) | Executives, partners | One-page summary and 72-hour checklist |
 | [INCIDENT-TIMELINE.md](./INCIDENT-TIMELINE.md) | All | Dated, sourced events with confirmed / reported / unknown status |
 | [CLAIMS-REGISTER.md](./CLAIMS-REGISTER.md) | All | What is established, what is claimed, what is unknown |
+| [COMPANY-STATEMENTS.md](./COMPANY-STATEMENTS.md) | All | Verbatim Woolworths press releases, ASX announcements, and customer emails |
 | [OBLIGATIONS-MAP.md](./OBLIGATIONS-MAP.md) | Governance, legal, risk | Privacy Act, NDB scheme and ASX continuous disclosure duties |
 | [ESCALATION-PATHS.md](./ESCALATION-PATHS.md) | Members, shareholders | Who to contact, and when |
+| [SHAREHOLDER-GUIDE.md](./SHAREHOLDER-GUIDE.md) | Shareholders | ASX rights, AGM questions, board committee contacts, regulatory references |
 | [THIRD-PARTY-RISK-QUESTIONNAIRE.md](./THIRD-PARTY-RISK-QUESTIONNAIRE.md) | IT, risk, procurement | Reusable third- and fourth-party assurance checklist |
+| [OFFICIAL-SOURCES.md](./OFFICIAL-SOURCES.md) | All | Canonical list of Woolworths domains, social accounts, ABN, and ASX code |
 | [breach-notification-email-template.md](./breach-notification-email-template.md) | Everyday Rewards members | Individual breach notification and identity protection request |
 | [shareholder-governance-email-template.md](./shareholder-governance-email-template.md) | ASX: WOW shareholders | Governance, disclosure and risk enquiry |
 | [contacts.json](./contacts.json), [channels.json](./channels.json) | Agents, automation | Structured data (schema in `schemas/`) |
 | [METHODOLOGY.md](./METHODOLOGY.md) | All | Sources, confidence grades and limits |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Contributors | How to submit corrections, validation commands, stale-data workflow |
 | [SKILL.md](./SKILL.md) | OpenCode agents | Formal skill definition — routing, guardrails, cybersec/privacy enhancements |
 | [llms.txt](./llms.txt), [AGENTS.md](./AGENTS.md) | AI agents | Discovery manifest and safety rules |
 
 ## Quick start
 
-1. Everyday Rewards members: use the breach notification template and send to `privacy@woolworths.com.au`.
-2. Shareholders: use the governance template and send to `companysecretariat@woolworths.com.au` (cc `analysts@woolworths.com.au`).
-3. Organisations: adapt the third-party risk questionnaire for your own supplier reviews.
-4. AI agents: read `llms.txt` and `AGENTS.md` first. A human must approve every email.
+1. **Read [QUICKSTART.md](./QUICKSTART.md)** for a one-page shareable summary with exact email addresses, phone numbers, and 3-step actions.
+2. **Members**: use the breach notification template and send to `privacy@woolworths.com.au`. Check [FAQ.md](./FAQ.md) and [SCAM-ALERTS.md](./SCAM-ALERTS.md).
+3. **Shareholders**: use the governance template and send to `companysecretarat@woolworths.com.au` (cc `analysts@woolworths.com.au`). See [SHAREHOLDER-GUIDE.md](./SHAREHOLDER-GUIDE.md).
+4. **Organisations**: adapt the third-party risk questionnaire for your own supplier reviews.
+5. **AI agents**: read `SKILL.md`, `llms.txt`, and `AGENTS.md` first. A human must approve every email.
 
 ## Leadership directory (publicly sourced)
 

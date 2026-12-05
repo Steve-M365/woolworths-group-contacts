@@ -1,0 +1,117 @@
+name: freshness-check
+
+on:
+  schedule:
+    # Run weekly on Monday at 06:00 UTC (17:00 AEDT)
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check-leadership-page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Woolworths leadership page
+        run: |
+          curl -sL -o leadership.html \
+            'https://www.woolworthsgroup.com.au/au/en/who-we-are/our-leadership-team/management-board.html'
+      - name: Extract names and titles from live page
+        id: extract
+        run: |
+          python3 - <<'PY'
+          import re, json, sys
+          from html.parser import HTMLParser
+
+          class TextExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.text = []
+                  self.skip = False
+              def handle_starttag(self, tag, attrs):
+                  if tag in ('script', 'style'):
+                      self.skip = True
+              def handle_endtag(self, tag):
+                  if tag in ('script', 'style'):
+                      self.skip = False
+              def handle_data(self, data):
+                  if not self.skip:
+                      stripped = data.strip()
+                      if stripped:
+                          self.text.append(stripped)
+
+          with open('leadership.html') as f:
+              html = f.read()
+          parser = TextExtractor()
+          parser.feed(html)
+          text = '\n'.join(parser.text)
+
+          # Heuristic: look for "Managing Director", "Chief", "Director" near names
+          # This is a simple heuristic; the page structure may change
+          lines = text.split('\n')
+          entries = []
+          current_name = None
+          for line in lines:
+              line = line.strip()
+              if not line:
+                  continue
+              # Names are typically short (2-3 words) before a title line
+              if re.match(r'^[A-Z][a-z]+ [A-Z][a-z]+$', line) and len(line.split()) <= 3:
+                  current_name = line
+              elif current_name and any(k in line for k in ['Managing Director', 'Chief', 'Director', 'Officer']):
+                  entries.append({'name': current_name, 'title': line})
+                  current_name = None
+              elif current_name and len(line) > 50:
+                  # Long line is likely bio, reset
+                  current_name = None
+
+          # Deduplicate by name
+          seen = set()
+          unique = []
+          for e in entries:
+              if e['name'] not in seen:
+                  seen.add(e['name'])
+                  unique.append(e)
+
+          print(json.dumps(unique, indent=2))
+          with open('live-leadership.json', 'w') as f:
+              json.dump(unique, f, indent=2)
+          PY
+      - name: Compare with contacts.json
+        id: compare
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          live = json.load(open('live-leadership.json'))
+          contacts = json.load(open('contacts.json'))
+
+          # Build name->title from contacts (normalize)
+          contact_names = {p['name'].lower(): p['name'] for p in contacts}
+
+          missing = []
+          for entry in live:
+              name = entry['name']
+              if name.lower() not in contact_names:
+                  missing.append(f"{name} ({entry['title']})")
+
+          if missing:
+              print("POTENTIAL_UPDATE_NEEDED=true")
+              with open('update_needed.txt', 'w') as f:
+                  f.write('\n'.join(missing))
+          else:
+              print("POTENTIAL_UPDATE_NEEDED=false")
+          PY
+      - name: Open issue if changes detected
+        if: steps.compare.outputs.POTENTIAL_UPDATE_NEEDED == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const names = fs.readFileSync('update_needed.txt', 'utf8').trim().split('\n');
+            const body = `The weekly leadership-page scan detected names/titles that are not in \`contacts.json\`:\n\n${names.map(n => '- ' + n).join('\n')}\n\n**Action required**: Verify against the official [Woolworths Group leadership page](https://www.woolworthsgroup.com.au/au/en/who-we-are/our-leadership-team/management-board.html) and update \`contacts.json\` if needed.\n\n_This is an automated alert. No allegation is made._`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '⚠️ Potential leadership page changes detected (automated freshness check)',
+              body: body,
+              labels: ['automated', 'needs-review']
+            });

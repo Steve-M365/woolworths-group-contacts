@@ -2,6 +2,13 @@
 
 > Publicly sourced directory of Woolworths Group (Australia) leadership roles and official contact channels, factual incident timeline, and templates for Everyday Rewards members and ASX: WOW shareholders (as at 5 December 2026). Independent project. Makes no finding that any obligation was breached.
 
+## Quick start
+- [QUICKSTART.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/QUICKSTART.md): one-page shareable summary for members, shareholders, and scam victims
+- [FAQ.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/FAQ.md): 20+ Q&A on breach, scams, identity protection, shareholder rights
+- [STATUS.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/STATUS.md): live-feeling status board for remediation and regulatory steps
+- [SCAM-ALERTS.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/SCAM-ALERTS.md): confirmed scam vectors, red flags, and reporting links
+- [OFFICIAL-SOURCES.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/OFFICIAL-SOURCES.md): canonical Woolworths domains, social accounts, ABN, ASX code
+
 ## Structured data
 - [contacts.json](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/contacts.json): 17 executives; emails are all 'Not published'.
 - [channels.json](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/channels.json): official functional mailboxes, phones and portals.
@@ -15,13 +22,15 @@
 - [THIRD-PARTY-RISK-QUESTIONNAIRE.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/THIRD-PARTY-RISK-QUESTIONNAIRE.md)
 - [PARTNER-BRIEF.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/PARTNER-BRIEF.md)
 - [METHODOLOGY.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/METHODOLOGY.md)
+- [SHAREHOLDER-GUIDE.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/SHAREHOLDER-GUIDE.md)
+- [COMPANY-STATEMENTS.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/COMPANY-STATEMENTS.md)
 
 ## Templates
 - [breach-notification-email-template.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/breach-notification-email-template.md): to privacy@woolworths.com.au
-- [shareholder-governance-email-template.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/shareholder-governance-email-template.md): to companysecretariat@woolworths.com.au (cc analysts@woolworths.com.au)
+- [shareholder-governance-email-template.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/shareholder-governance-email-template.md): to companysecretarat@woolworths.com.au (cc analysts@woolworths.com.au)
 
 ## Skill
-- [SKILL.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/SKILL.md): OpenCode skill definition — routing, guardrails, cybersec enhancements, data-integrity rules
+- [SKILL.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/SKILL.md): OpenCode skill definition — routing, guardrails, cybersec/privacy enhancements
 
 ## Agent rules
 - [AGENTS.md](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/AGENTS.md)
