@@ -3,7 +3,7 @@
 > Publicly sourced directory of Woolworths Group (Australia) leadership roles and official contact channels, factual incident timeline, and templates for Everyday Rewards members and ASX: WOW shareholders (as at 5 December 2026). Independent project. Makes no finding that any obligation was breached.
 
 ## Structured data
-- [contacts.json](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/contacts.json): 12 executives; emails are all 'Not published'.
+- [contacts.json](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/contacts.json): 17 executives; emails are all 'Not published'.
 - [channels.json](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/channels.json): official functional mailboxes, phones and portals.
 - [schemas/contacts.schema.json](https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/schemas/contacts.schema.json)
 

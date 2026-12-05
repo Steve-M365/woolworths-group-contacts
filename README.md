@@ -35,23 +35,34 @@ No individual work email addresses are published for these executives. Use the p
 
 | Name | Title | Division | LinkedIn | Public contact route |
 |---|---|---|---|---|
-| Hannah Ross | Everyday Rewards Managing Director (LinkedIn: MD, Group Customer, Brand & Loyalty from Jul 2025) | Everyday Rewards | [LinkedIn](https://www.linkedin.com/in/hannah-ross-002a4810) | Everyday Rewards Support `1300 10 1234`; `media@woolworths.com.au` |
 | Amanda Bardwell | Chief Executive Officer & Managing Director | Group | [LinkedIn](https://www.linkedin.com/in/amanda-bardwell-8a589417) | `media@woolworths.com.au`; `companysecretariat@woolworths.com.au`; `(02) 8885 0000` |
-| Amitabh Mall | Managing Director, Group eComX & Chief Digital Officer | eComX | [LinkedIn](https://www.linkedin.com/in/amitabh-mall-67156) | `media@woolworths.com.au`; `(02) 8885 0000` |
+| Stephen Harrison | Chief Financial Officer & Chief Value Officer | Group | [LinkedIn](https://www.linkedin.com/in/stephen-harrison-5522506) | `media@woolworths.com.au`; `analysts@woolworths.com.au`; `(02) 8885 0000` |
 | Annette Karantoni | Managing Director, Woolworths Retail | Woolworths Retail | [LinkedIn](https://www.linkedin.com/in/akarantoni) | `media@woolworths.com.au`; `(02) 8885 0000` |
+| Amitabh Mall | Managing Director, Group eComX & Chief Digital Officer | eComX | [LinkedIn](https://www.linkedin.com/in/amitabh-mall-67156) | `media@woolworths.com.au`; `appfeedback@woolworths.com.au`; `(02) 8885 0000` |
+| Sally Copland | Managing Director, Woolworths New Zealand | Woolworths New Zealand | [LinkedIn](https://www.linkedin.com/in/sally-copland-610b389a) | `media@woolworths.com.au`; `(02) 8885 0000` |
+| Rob McCartney | Managing Director, Woolworths 360 | Woolworths 360 | [LinkedIn](https://au.linkedin.com/in/rob-mccartney-42430414) | `media@woolworths.com.au`; `(02) 8885 0000` |
+| Dan Hake | Managing Director, BIG W | BIG W | [LinkedIn](https://www.linkedin.com/in/daniel-hake-18062a89) | `media@woolworths.com.au`; `(02) 8885 0000` |
+| Alan Beacham | Chief Supply Chain Officer & MD Primary Connect | Primary Connect | [LinkedIn](https://www.linkedin.com/in/alan-beacham-a7216b3) | `media@woolworths.com.au`; `(02) 8885 0000` |
+| Mike Tyquin | Managing Director, Cartology | Cartology | [LinkedIn](https://www.linkedin.com/in/mike-tyquin-2492b220) | `media@woolworths.com.au`; `(02) 8885 1033` |
 | Carly Richards | Chief Risk Officer | Group | [LinkedIn](https://www.linkedin.com/in/carly-richards-9496203) | `GroupCompliance@woolworths.com.au`; `privacy@woolworths.com.au` |
+| Simon Lowden | Chief Officer, Group Affairs, Communications and Sustainability | Group | [LinkedIn](https://www.linkedin.com/in/simonlowden) | `media@woolworths.com.au`; `(02) 8885 1033` |
+| Jaimie Lovell | Director, Reputation, Government & Industry Affairs | Group | [LinkedIn](https://www.linkedin.com/in/jaimielovell) | `media@woolworths.com.au`; `(02) 8885 1033` |
+| Peter Atkin | Chief Legal Officer | Group | [LinkedIn](https://www.linkedin.com/in/peter-atkin-1199123b) | `companysecretariat@woolworths.com.au` |
+| Caroline Israel | Chief Transformation & Strategy Officer | Group | [LinkedIn](https://www.linkedin.com/in/caroline-blanch-israel) | `media@woolworths.com.au`; `(02) 8885 0000` |
+| Hannah Ross | Managing Director, Everyday Rewards & Services | Everyday Rewards | [LinkedIn](https://www.linkedin.com/in/hannah-ross-002a4810) | Everyday Rewards Support `1300 10 1234`; `media@woolworths.com.au` |
 | Tim Kelly | Interim Chief Information Officer (from Jun 2026) | Group | [LinkedIn](https://www.linkedin.com/in/tim-kelly-technology) | `(02) 8885 0000`; `media@woolworths.com.au` |
 | Angelo Clayton | Chief Digital Technology Officer | Group | [LinkedIn](https://www.linkedin.com/in/angelo-clayton-94610042) | `(02) 8885 0000`; `media@woolworths.com.au` |
 | Elrich Engel | Chief Information Security Officer | Group | [LinkedIn](https://www.linkedin.com/in/elrich-engel) | `privacy@woolworths.com.au`; `vulnerabilitydisclosure@woolworths.com.au` |
-| Peter Atkin | Chief Legal Officer | Group | [LinkedIn](https://www.linkedin.com/in/peter-atkin-1199123b) | `companysecretariat@woolworths.com.au` |
-| Simon Lowden | Chief Officer, Group Affairs, Communications and Sustainability | Group | [LinkedIn](https://www.linkedin.com/in/simonlowden) | `media@woolworths.com.au`; `(02) 8885 1033` |
-| Mike Tyquin | Managing Director, Cartology | Cartology | [LinkedIn](https://www.linkedin.com/in/mike-tyquin-2492b220) | `media@woolworths.com.au`; `(02) 8885 1033` |
+| Jane Danziger | Chief Transformation Officer (ceased as MD CustomerX Aug 2026) | Group | [LinkedIn](https://www.linkedin.com/in/jane-danziger-67277413) | `media@woolworths.com.au`; `(02) 8885 0000` |
 | Barry Bohler | Head of Loyalty Partnerships, Everyday Rewards | Everyday Rewards | [LinkedIn](https://www.linkedin.com/in/barrybohler) | `media@woolworths.com.au`; `(02) 8885 0000` |
 
 ## Not verified
 
 - Individual work emails: not published. This repository deliberately does not publish or derive email address patterns, because scam and impersonation activity is expected after the incident.
-- Tim Kelly's permanent CIO status, Hannah Ross's formal title and reporting line, and Barry Bohler's current tenure.
+- Tim Kelly's permanent CIO status (interim since Jun 2026; permanent search ongoing).
+- Jane Danziger's current Woolworths Group role after ceasing as MD CustomerX Aug 2026; her LinkedIn profile now links primarily to the Foundation for National Parks & Wildlife.
+- Barry Bohler's current tenure and reporting line.
+- Rob McCartney's individual bio page returned 404 at time of research; he remains on the management-board landing page and in F26 Annual Report.
 
 ## Right of reply
 
