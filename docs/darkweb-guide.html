@@ -1,0 +1,52 @@
+---
+layout: default
+title: Dark Web Guide
+description: Plain-language guide to dark-web monitoring, credit bans, MFA, and what to do if your data appears on a leak site
+---
+
+<div class="container">
+  <div class="page-header">
+    <h1>🌐 Dark Web Guide</h1>
+    <p class="subtitle">What to do if your data appears on a leak site, and how to protect yourself</p>
+  </div>
+
+  <div class="card">
+    <div id="guide-content">Loading guide...</div>
+  </div>
+</div>
+
+<script>
+fetch('darkweb-guide.md')
+  .then(r => r.text())
+  .then(text => {
+    const container = document.getElementById('guide-content');
+    // Simple markdown-to-HTML conversion
+    let html = text
+      .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+      .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+      .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+      .replace(/^\- (.+)$/gm, '<li>$1</li>')
+      .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/^(.+)$/gm, (match) => {
+        if (match.startsWith('<') || match.trim() === '') return match;
+        return `<p>${match}</p>`;
+      });
+    
+    // Wrap consecutive <li> in <ul>
+    html = html.replace(/(<li>.*<\/li>\n?)+/g, match => {
+      return '<ul>' + match + '</ul>';
+    });
+    
+    container.innerHTML = html;
+  })
+  .catch(err => {
+    document.getElementById('guide-content').innerHTML = `
+      <p class="error">Unable to load guide. <a href="https://raw.githubusercontent.com/Steve-M365/woolworths-group-contacts/main/docs/darkweb-guide.md">View on GitHub</a></p>
+      <p class="error-detail">${err.message}</p>
+    `;
+  });
+</script>
